@@ -163,6 +163,7 @@ public class Ui {
         System.out.println(LINE);
     }
 
+    // @@author AbhijitBalajee
     /**
      * Displays a success message after an expense is edited.
      *
@@ -321,6 +322,7 @@ public class Ui {
         System.out.println(" Total recurring: " + recurring.size());
         System.out.println(LINE);
     }
+    // @@author
 
     /**
      * Displays the total sum of all expenses.
@@ -335,6 +337,7 @@ public class Ui {
         System.out.println(LINE);
     }
 
+    // @@author AbhijitBalajee
     /**
      * Displays confirmation after budget is set.
      *
@@ -410,6 +413,7 @@ public class Ui {
 
         System.out.println(LINE);
     }
+    // @@author
 
     /**
      * Displays the remaining balance against the set budget.
@@ -613,7 +617,7 @@ public class Ui {
                     ? "Uncategorised" : e.getCategory();
             String expDesc = (e.getDescription() == null || e.getDescription().isBlank())
                     ? "(no description)" : e.getDescription();
-            // @@author Ariff1422
+            // @@author AbhijitBalajee
             String recurringTag = e.isRecurring() ? " [R]" : "";
             // @@author
             catWidth = Math.max(catWidth, expCat.length() + 2);
@@ -637,7 +641,7 @@ public class Ui {
                     ? "Uncategorised" : e.getCategory();
             String expDesc = (e.getDescription() == null || e.getDescription().isBlank())
                     ? "(no description)" : e.getDescription();
-            // @@author Ariff1422
+            // @@author AbhijitBalajee
             String recurringTag = e.isRecurring() ? " [R]" : "";
             // @@author
             String date = (e.getDate() != null) ? e.getDate().toString() : "-";

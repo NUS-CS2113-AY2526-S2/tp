@@ -25,6 +25,7 @@ public class AddCommand extends Command {
     private final double amount;
     private final String category;
     private final LocalDate date;
+    // @@author AbhijitBalajee
     private final boolean isRecurring;
 
     /**
@@ -60,6 +61,7 @@ public class AddCommand extends Command {
         this.date = date;
         this.isRecurring = isRecurring;
     }
+    // @@author
 
     /**
      * Executes the add command by creating and storing a new expense.
@@ -74,10 +76,12 @@ public class AddCommand extends Command {
         assert ui != null : "Ui should not be null";
         assert amount > 0 : "Amount must be greater than 0";
 
+        // @@author AbhijitBalajee
         logger.info("Adding expense: " + description + ", amount: " + amount
                 + ", category: " + category + ", date: " + date
                 + ", recurring: " + isRecurring);
         Expense expense = new Expense(description, amount, category, date, isRecurring);
+        // @@author
         expenses.addExpense(expense);
         ui.showAddSuccess(expense);
         // @@author pranavjana

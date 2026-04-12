@@ -1,3 +1,4 @@
+// @@author AbhijitBalajee
 package seedu.duke;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -110,3 +111,4 @@ public class RecurringExpenseTest {
         assertEquals(1, count);
     }
 }
+// @@author

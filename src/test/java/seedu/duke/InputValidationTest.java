@@ -82,6 +82,7 @@ public class InputValidationTest {
                 Parser.parse("delete 1"));
     }
 
+    // @@author AbhijitBalajee
     // ── Budget command validation ─────────────────────────────────────────────
 
     @Test
@@ -101,6 +102,7 @@ public class InputValidationTest {
         assertDoesNotThrow(() ->
                 Parser.parse("budget 500"));
     }
+    // @@author
 
     // ── Edit command validation ───────────────────────────────────────────────
 
@@ -225,6 +227,7 @@ public class InputValidationTest {
         assertThrows(SpendTrackException.class, () -> Parser.parse("find 2.5"));
     }
 
+    // @@author AbhijitBalajee
     // ── List command validation ───────────────────────────────────────────────
 
     @Test
@@ -241,6 +244,7 @@ public class InputValidationTest {
     void parse_listAliasL_returnsListCommand() throws SpendTrackException {
         assertTrue(Parser.parse("l") instanceof ListCommand);
     }
+    // @@author
 
     // ── Alias resolution ─────────────────────────────────────────────────────
 
