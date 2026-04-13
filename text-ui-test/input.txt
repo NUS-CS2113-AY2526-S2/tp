@@ -1,1 +1,56 @@
 James Gosling
+1000
+y
+40004000
+n
+4000
+y
+29000
+y
+0.6
+2027-09-24
+help now
+help
+summary now
+summary
+list now
+list
+savings 10
+savings
+-100
+100.00
+allowance 10
+allowance
+-100
+100.00
+ratio 0.5
+ratio
+0.8666666
+0.86
+add lunch -5.00 FOOD
+save now
+save
+Y
+clear now
+clear
+n
+reset now
+reset
+n
+bye now
+  help
+  summary
+  list
+  savings
+10
+  allowance
+10
+  ratio
+0.50
+  save
+n
+  clear
+n
+  reset
+n
+   bye

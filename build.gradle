@@ -33,7 +33,7 @@ application {
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("FinTrackPro")
     archiveClassifier.set("")
 }
 
@@ -42,5 +42,9 @@ checkstyle {
 }
 
 run{
+    enableAssertions = true
     standardInput = System.in
+    enableAssertions = true
 }
+
+

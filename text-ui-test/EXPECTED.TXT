@@ -1,9 +1,218 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+Welcome to Fintrack Pro!
+      +---------+
+      |   HDB   |
+      |  [ ][ ] |
+      |_________|
+Secure the Keys, Secure the Dream
 
+I am FinBro's brother, FinTrack Pro!
 What is your name?
-Hello James Gosling
+
+Nice to meet you, James Gosling!
+
+Hang tight... I have a few questions for you.
+How much do you currently have in savings?
+Confirm current savings as $1,000.00? (Y to confirm, any key to re-enter)
+
+What is your monthly allowance? (in dollars)
+Confirm monthly allowance as $40,004,000.00? (Y to confirm, any key to re-enter)
+No problem, let's enter your monthly allowance again.
+What is your monthly allowance? (in dollars)
+Confirm monthly allowance as $4,000.00? (Y to confirm, any key to re-enter)
+
+What is the total value that you and your partner have to pay for the house? (in dollars)
+Confirm house price as $29,000.00? (Y to confirm, any key to re-enter)
+
+What is your share of the contribution? (e.g., 0.6 for 60%):
+
+Total downpayment needed: $1,522.50
+Based on a 60.0% share...
+Your personal contribution needed: $913.50
+
+When do you need to save this money by? (e.g., 2028-10-24)
+
+You have 1 years and 5 months and 10 days remaining.
+Nice! Based on your current savings, you have already met your goal.
+
+Type 'help' to view my currently supported commands!
+If you enter an unknown command, I'll prompt you to use 'help'.
+Type 'bye' to exit!
+
+Did you mean "help"? Try again!
+
+General Commands
+'help'    - view all current commands
+'summary' - generate your BTO readiness report based on your goals
+'bye'     - exit the program
+
+Daily Transaction Commands
+'add'      NAME AMOUNT CATEGORY RECURRING - add a new expense
+(e.g., add lunch 5.50 FOOD for not recurring and add lunch 5.50 FOOD recurring for recurring)
+(Valid categories to add: FOOD, TRANSPORT, ENTERTAINMENT, UTILITIES, OTHER)
+'list'     - view all current expenses and your total spent
+'delete'   INDEX - remove a specific expense from your list
+'deleterecurring' INDEX - remove a recurring monthly expense
+
+Profile & Goal Management
+'sort'   KEYWORD - sort the expenditure list by category, alphabetical order or recency (e.g sort name, sort recent, sort category)
+'savings'   - add a surplus amount to your existing savings
+'allowance' - update your monthly allowance
+'ratio'     - update your BTO contribution ratio (0.01 to 1.0, max 2 dp)
+'save'      - archive current month's expenses and advance to next month
+'clear'   - wipe all current expenses from the list
+'reset'   - wipes all profile data and expenses to start fresh.
+
+Did you mean "summary"? Try again!
+
+===== BTO Readiness Report =====
+User: James Gosling
+Readiness Level: Ready - Time to sign that BTO!
+BTO Goal: $913.50 (your share + fees)
+Deadline: 2027-09-24 (18 months)
+
+Current Savings: $1,000.00 (100% reached)
+Distance to Goal: $0.00
+Adjusted Minimum Savings: $0.00 / month
+
+Monthly Allowance: $4,000.00
+Total Expenditure: $0.00
+Monthly Surplus (Allowance - Expenditure): $4,000.00
+Estimated Goal Achievement: Reached! Go get that BTO!
+
+Did you mean "list"? Try again!
+
+*** MONTH 1 EXPENSES
+No expenses recorded
+Month 1 Total: $0.00
+
+Total Expenditure (All Months + Recurring): $0.00
+
+Did you mean "savings"? Try again!
+
+Current total savings: $1,000.00
+Enter amount to add to your savings:
+Negative amounts are not accepted. Please enter 0 or more.
+Enter amount to add to your savings:
+
+Transaction successful!
+Added: $100.00
+New total savings: $1,100.00
+
+Did you mean "allowance"? Try again!
+
+Current Monthly Allowance: $4,000.00
+Enter new monthly allowance:
+Negative amounts are not accepted. Please enter 0 or more.
+Enter new monthly allowance:
+
+Success! Your monthly allowance is now $100.00
+
+Did you mean "ratio"? Try again!
+
+Current Contribution Ratio: 60.0% (0.6)
+Enter new ratio (0.01 to 1.0):
+Ratio can have at most 2 decimal places (e.g., 0.86). Try again.
+Enter new ratio (0.01 to 1.0):
+
+Success! Your contribution ratio is now 0.86
+
+You cannot add a negative expenditure! Try again!
+
+
+Did you mean "save"? Try again!
+
+Are you sure you want to save this month's expenditures? You will not be able to update once you press Y
+(press Y to confirm, any key to abort)
+Month 1 expenses archived to 'monthly_archives'
+Transferred $100.00 of unspent allowance to savings
+Advanced to Month 2
+Current Savings: $1,200.00
+Monthly Allowance: $100.00
+
+Did you mean "clear"? Try again!
+
+WARNING: This will permanently delete ALL one-off expenses. Are you sure? (Input Y to clear)
+Clear cancelled. Your data is still there, bro.
+
+Did you mean "reset"? Try again!
+
+WARNING: This will wipe your profile and ALL expenses. Type 'Y' to continue:
+Reset aborted. Your data is safe!
+
+Did you mean "bye"? Try again!
+
+General Commands
+'help'    - view all current commands
+'summary' - generate your BTO readiness report based on your goals
+'bye'     - exit the program
+
+Daily Transaction Commands
+'add'      NAME AMOUNT CATEGORY RECURRING - add a new expense
+(e.g., add lunch 5.50 FOOD for not recurring and add lunch 5.50 FOOD recurring for recurring)
+(Valid categories to add: FOOD, TRANSPORT, ENTERTAINMENT, UTILITIES, OTHER)
+'list'     - view all current expenses and your total spent
+'delete'   INDEX - remove a specific expense from your list
+'deleterecurring' INDEX - remove a recurring monthly expense
+
+Profile & Goal Management
+'sort'   KEYWORD - sort the expenditure list by category, alphabetical order or recency (e.g sort name, sort recent, sort category)
+'savings'   - add a surplus amount to your existing savings
+'allowance' - update your monthly allowance
+'ratio'     - update your BTO contribution ratio (0.01 to 1.0, max 2 dp)
+'save'      - archive current month's expenses and advance to next month
+'clear'   - wipe all current expenses from the list
+'reset'   - wipes all profile data and expenses to start fresh.
+
+===== BTO Readiness Report =====
+User: James Gosling
+Readiness Level: Secure - Keep it up, you're almost there!
+BTO Goal: $1,309.35 (your share + fees)
+Deadline: 2027-09-24 (17 months)
+
+Current Savings: $1,200.00 (92% reached)
+Distance to Goal: $109.35
+Adjusted Minimum Savings: $6.43 / month
+
+Monthly Allowance: $100.00
+Total Expenditure: $0.00
+Monthly Surplus (Allowance - Expenditure): $100.00
+Estimated Goal Achievement: 2 months
+
+*** MONTH 1 EXPENSES
+No expenses recorded
+Month 1 Total: $0.00
+
+*** MONTH 2 EXPENSES
+No expenses recorded
+Month 2 Total: $0.00
+
+Total Expenditure (All Months + Recurring): $0.00
+
+Current total savings: $1,200.00
+Enter amount to add to your savings:
+
+Transaction successful!
+Added: $10.00
+New total savings: $1,210.00
+
+Current Monthly Allowance: $100.00
+Enter new monthly allowance:
+
+Success! Your monthly allowance is now $10.00
+
+Current Contribution Ratio: 86.00% (0.86)
+Enter new ratio (0.01 to 1.0):
+
+Success! Your contribution ratio is now 0.50
+
+Are you sure you want to save this month's expenditures? You will not be able to update once you press Y
+(press Y to confirm, any key to abort)
+Save cancelled. Your current month's data is still editable.
+
+WARNING: This will permanently delete ALL one-off expenses. Are you sure? (Input Y to clear)
+Clear cancelled. Your data is still there, bro.
+
+WARNING: This will wipe your profile and ALL expenses. Type 'Y' to continue:
+Reset aborted. Your data is safe!
+
+Goodbye James Gosling. Stay disciplined and get that house that you always wanted!

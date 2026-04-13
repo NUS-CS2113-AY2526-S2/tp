@@ -3,6 +3,17 @@
 /out/
 /*.iml
 
+# Data save files
+fintrack.txt
+
+# Log files
+*.log
+logs/*
+!logs/fintrack.log
+
+# Monthly archive files and directory
+monthly_archives/
+
 # Gradle build files
 /.gradle/
 /build/
@@ -15,3 +26,4 @@ bin/
 
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
+logs/fintrack.log
