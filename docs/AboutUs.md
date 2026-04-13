@@ -1,9 +1,8 @@
 # About us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+| Display                           |        Name        |           Github Profile            |          Portfolio          |
+|-----------------------------------|:------------------:|:-----------------------------------:|:---------------------------:|
+| ![](./website_files/jj_pfp.png)   |    Yee Jia Jie     | [Github](https://github.com/yeejj)  | [Portfolio](team/yeejj.md)  |
+| ![](./website_files/Pran_pfp.png) | Tanprasertkul Pran | [Github](https://github.com/PanGDX) | [Portfolio](team/pangdx.md) |
+
+

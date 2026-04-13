@@ -1,0 +1,10 @@
+@startuml
+
+actor User
+participant ":Parser" as Parser
+
+User -> Parser : uiassist -on
+Parser -> Parser : set isUiAssistOn = true
+Parser --> User : "UI Assist enabled"
+
+@enduml

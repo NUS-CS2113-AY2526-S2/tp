@@ -1,9 +1,358 @@
 Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+ /$$                       /$$                                /$$$$$$  /$$$$$$$$
+| $$                      | $$                               /$$__  $$|_____ $$/
+| $$        /$$$$$$   /$$$$$$$  /$$$$$$   /$$$$$$   /$$$$$$ | $$  \/     /$$/
+| $$       /$$__  $$ /$$__  $$ /$$__  $$ /$$__  $$ /$$__  $$| $$$$$$$     /$$/
+| $$      | $$$$$$$$| $$  | $$| $$  \ $$| $$$$$$$$| $$  \/| $$__  $$   /$$/
+| $$      | $$_____/| $$  | $$| $$  | $$| $$_____/| $$      | $$  \ $$  /$$/
+| $$$$$$$$|  $$$$$$$|  $$$$$$$|  $$$$$$$|  $$$$$$$| $$      |  $$$$$$/ /$$/
+|________/ \_______/ \_______/ \____  $$ \_______/|__/       \______/ |__/
+                               /$$  \ $$
+                              |  $$$$$$/
+                               \______/
 
-What is your name?
-Hello James Gosling
+Ledger67 is a double-entry book-keeping CLI program that ensures your accounts are BALANCED!
+Balanced means that the LEFT side = RIGHT side of this equation:
+Assets = Equity - Liabilities + (Income - Expenses)
+Valid Root Accounts: assets, liabilities, equity, income, expenses
+Example: Assets:Cash or Income:Job
+Warning: Unable to load exchange rates from file.
+Using fallback exchange rates instead. Conversions may be outdated.
+Base currency: EUR
+  EUR -> SGD = 1.46
+  EUR -> USD = 1.09
+Run 'rates refresh' to fetch the latest live exchange rates.
+Enter Command: === Ledger67 Help ===
+Available commands:
+
+1. add - Add a new transaction
+   Format (Manual): add -date DATE -desc DESCRIPTION -p POSTING1 -p POSTING2 -c CURRENCY
+   ASSETS = EQUITY - LIABILITIES + (INCOME - EXPENSES)
+   Each transaction must be balanced. This is checked by the system automatically.
+   Postings support hierarchical account names using ':'
+   Examples: Assets:Cash, Assets:Bank:DBS, Expenses:Food, Income:Salary
+   Example: add -date 18/03/2026 -desc Office supplies -p "Assets:Cash -45.50" -p "Expenses:OfficeSupplies 45.50" -c SGD
+   Format (Preset): add -date DATE -preset TYPE AMOUNT -c CURRENCY
+   Presets: DAILYEXPENSE, INCOME, BUYINGSTOCKS
+   Example: add -date 18/03/2026 -preset DAILYEXPENSE 50.00 -c SGD
+   Example: add -date 18/03/2026 -desc Office supplies -p "Assets:Cash -45.50" -p "Expenses:OfficeSupplies 45.50" -c SGD
+
+2. list - Display and filter transactions
+   Format: list [-acc ACCOUNT] [-begin DATE] [-end DATE] [-match REGEX] [-to CURRENCY]
+   - All flags are optional and can be combined (layered).
+   - Dates must be in DD/MM/YYYY format.
+   - Using -acc shows only postings for that account category.
+   Example (Layered): list -acc Expenses -begin 01/01/2026 -end 31/01/2026
+   Example (Regex):   list -match "(Lunch|Dinner)"
+
+3. list -to CURRENCY - Display transactions with converted view values
+   Format: list -to CURRENCY
+   Example: list -to USD
+   By default, this is a view-only feature.
+   To store all displayed conversions, use: confirm all
+   To store one displayed conversion, use: confirm ID
+   Example: confirm 3
+
+4. edit - Modify an existing transaction
+   Format: edit ID [-date DATE] [-desc DESC] [-p POSTING] [-c CURRENCY]
+   Example: edit 1 -desc Updated description -p "Expenses:Food 50" -p "Assets:Cash -50"
+
+5. delete - Remove a transaction
+   Format (Single): delete ID
+   Format (Bulk):   delete [-begin DATE] [-end DATE] [-match REGEX] [-acc ACCOUNT]
+   Note: Bulk deletion requires at least one filter flag.
+   Example (Single): delete 3
+   Example (Range):  delete -begin 01/01/2026 -end 15/01/2026
+   Example (Match):  delete -match Steak
+
+6. clear - Remove all transactions
+   Format: clear
+
+7. convert - Convert currencies
+   Format: convert -a AMOUNT -from SOURCE_CURRENCY -to TARGET_CURRENCY
+   Example: convert -a 100 -from USD -to SGD
+   Note: This is a view-mode feature only. It does NOT create or store a transaction.
+
+8. convert transaction - Convert an existing transaction
+   Format: convert transaction ID -to TARGET_CURRENCY
+   Example: convert transaction 3 -to SGD
+   By default, this is a view-mode feature only & won't modify the stored transaction.
+   To store the converted transaction, type: confirm
+
+9. confirm - Store viewed converted transaction(s)
+   After convert transaction ...
+   Format: confirm
+
+   After list -to ...
+   Format A: confirm all
+   Format B: confirm ID
+   Example: confirm all
+   Example: confirm 3
+
+10. rates - Refresh live exchange rates
+    Format: rates refresh
+
+11. balance - Generate Balance Sheet
+    Format: balance
+    Optional A: balance -to CURRENCY
+    Optional B: balance -acc ACCOUNT
+    Optional C: balance -acc ACCOUNT -to CURRENCY
+    Example: balance -to USD
+    Example: balance -acc Assets:Bank
+
+12. uiassist - Turn on/off UI Assistance
+    Format: uiassist -on/off
+    With UI Assistance on, the program will guide the user through using prompted inputs
+
+13. help - Show this help message
+    Format: help
+
+14. exit - Exit the application
+    Format: exit
+
+=== Additional Information ===
+- DATE format: DD/MM/YYYY (e.g., 18/03/2026)
+- CURRENCY must be one of: SGD, USD, EUR
+- ID is shown when using the 'list' command
+- Transactions are stored locally on your machine
+- Exchange rates are loaded from exchange-rates.json
+- Converted values are view-only unless confirmed
+- Any command other than confirm will ignore the pending conversion
+- Account names may be hierarchical using ':'
+- Example account names: Assets:Cash, Assets:Bank:DBS, Expenses:Food
+- Valid root account types are: Assets, Liabilities, Equity, Income, Expenses
+
+For detailed documentation, please refer to the User Guide.
+======================================================================
+Enter Command: Enter Command: UI Assist is now ON. I will guide you through commands.
+Enter Command: Enter Command: How would you like to add the transaction?
+1. Manual Entry
+2. Use Preset (e.g., DAILYEXPENSE, INCOME)
+Select (1 or 2): Enter date (DD/MM/YYYY): Enter currency (SGD, USD, EUR): Enter description (Press Enter to skip): 
+--- Enter Postings (Format: AccountName Amount) ---
+Example: Assets:Cash -50.00
+Each transaction must have at least 2 postings.
+How many postings do you want to enter? Please enter a valid integer of at least 2.
+How many postings do you want to enter? Please enter a valid integer of at least 2.
+How many postings do you want to enter? Please enter a valid integer of at least 2.
+How many postings do you want to enter? Please enter a valid integer of at least 2.
+How many postings do you want to enter? Enter posting 1: Enter posting 2: [Generated Command: add -date 01/01/2026 -c SGD -desc Office Lunch -p "15/03/2026" -p "USD"]
+Error: Invalid posting format. Use: -p "Account Amount"
+======================================================================
+Enter Command: Error: Unknown command. Use add, list, edit, delete, clear, convert, rates, help, or exit.
+======================================================================
+Enter Command: Error: Unknown command. Use add, list, edit, delete, clear, convert, rates, help, or exit.
+======================================================================
+Enter Command: Error: Unknown command. Use add, list, edit, delete, clear, convert, rates, help, or exit.
+======================================================================
+Enter Command: Enter Command: UI Assist is now OFF. Standard command mode active.
+Enter Command: Enter Command: Enter Command: Transaction added successfully via manual input.
+======================================================================
+Enter Command: Transaction added successfully via manual input.
+======================================================================
+Enter Command: Transaction added successfully via manual input.
+======================================================================
+Enter Command: Enter Command: Transaction added successfully via manual input.
+======================================================================
+Enter Command: Enter Command: Transaction added successfully via manual input.
+======================================================================
+Enter Command: Enter Command: Transaction added successfully via preset.
+======================================================================
+Enter Command: Transaction added successfully via preset.
+======================================================================
+Enter Command: Enter Command: ID: 1 | Date: 01/01/2026 | Desc: Office Lunch | [SGD]
+    Expenses:Food                  :      15.00
+    Assets:Cash                    :     -15.00
+ID: 2 | Date: 05/01/2026 | Desc: Steak Dinner | [SGD]
+    Expenses:Food                  :      50.00
+    Assets:Cash                    :     -50.00
+ID: 3 | Date: 10/01/2026 | Desc: Taxi to Work | [SGD]
+    Expenses:Transport             :      20.00
+    Assets:Cash                    :     -20.00
+ID: 4 | Date: 01/02/2026 | Desc: Morning Coffee | [SGD]
+    Expenses:Food                  :       5.00
+    Assets:Cash                    :      -5.00
+ID: 5 | Date: 15/03/2026 | Desc: Netflix | [USD]
+    Expenses:Entertainment         :      15.00
+    Assets:Credit                  :     -15.00
+ID: 6 | Date: 16/03/2026 | Desc: Movies | [SGD]
+    Expenses                       :      10.00
+    Assets:Cash                    :     -10.00
+ID: 7 | Date: 20/03/2026 | Desc: Buying Nvidia | [USD]
+    Assets:Investment              :    1000.00
+    Assets:Cash                    :   -1000.00
+======================================================================
+Enter Command: ID: 1 | Date: 01/01/2026 | Desc: Office Lunch | [SGD]
+    Expenses:Food                  :      15.00
+    Assets:Cash                    :     -15.00
+ID: 2 | Date: 05/01/2026 | Desc: Steak Dinner | [SGD]
+    Expenses:Food                  :      50.00
+    Assets:Cash                    :     -50.00
+ID: 4 | Date: 01/02/2026 | Desc: Morning Coffee | [SGD]
+    Expenses:Food                  :       5.00
+    Assets:Cash                    :      -5.00
+======================================================================
+Enter Command: ID: 1 | Date: 01/01/2026 | Desc: Office Lunch | [SGD]
+    Expenses:Food                  :      15.00
+    Assets:Cash                    :     -15.00
+ID: 2 | Date: 05/01/2026 | Desc: Steak Dinner | [SGD]
+    Expenses:Food                  :      50.00
+    Assets:Cash                    :     -50.00
+ID: 3 | Date: 10/01/2026 | Desc: Taxi to Work | [SGD]
+    Expenses:Transport             :      20.00
+    Assets:Cash                    :     -20.00
+======================================================================
+Enter Command: ID: 1 | Date: 01/01/2026 | Desc: Office Lunch | [SGD]
+    Expenses:Food                  :      15.00
+    Assets:Cash                    :     -15.00
+ID: 2 | Date: 05/01/2026 | Desc: Steak Dinner | [SGD]
+    Expenses:Food                  :      50.00
+    Assets:Cash                    :     -50.00
+======================================================================
+Enter Command: ID: 1 | Date: 01/01/2026 | Desc: Office Lunch | [SGD -> USD]
+    Expenses:Food                  :      15.00 | Display: 11.20 USD
+    Assets:Cash                    :     -15.00 | Display: -11.20 USD
+
+The displayed values are view-only by default.
+Type 'confirm all' to store ALL transactions in USD.
+Type 'confirm ID' to store one displayed transaction in USD.
+Example: confirm 3
+Enter any other command to ignore.
+======================================================================
+Enter Command: Enter Command: Enter Command: Error: null
+======================================================================
+Enter Command: Error: Unknown command. Use add, list, edit, delete, clear, convert, rates, help, or exit.
+======================================================================
+Enter Command: Error: null
+======================================================================
+Enter Command: Enter Command: Error: null
+======================================================================
+Enter Command: Error: Unknown command. Use add, list, edit, delete, clear, convert, rates, help, or exit.
+======================================================================
+Enter Command: Enter Command: Transaction edited successfully.
+======================================================================
+Enter Command: Enter Command: ===== BALANCE SHEET =====
+Scope: ALL ACCOUNTS
+Report Currency: ORIGINAL TRANSACTION CURRENCIES
+
+ASSETS
+  Assets:Cash                                     -1105.00
+  Assets:Credit                                     -15.00
+  Assets:Investment                                1000.00
+  Total Assets                                   -120.00
+
+LIABILITIES
+  Total Liabilities                                 0.00
+
+EQUITY
+  Retained Earnings Breakdown
+    Expenses                                          -10.00
+    Expenses:Entertainment                            -15.00
+    Expenses:Food                                     -75.00
+    Expenses:Transport                                -20.00
+  Current Period Net Income                      -120.00
+  Total Equity                                   -120.00
+
+CHECK
+  Total Assets                                   -120.00
+  Liabilities + Total Equity                     -120.00
+  Equation Status                             PASS
+=========================
+======================================================================
+Enter Command: ===== BALANCE SHEET =====
+Scope: ALL ACCOUNTS
+Report Currency: USD
+
+ASSETS
+  Assets:Cash                                     -1078.39
+  Assets:Credit                                     -15.00
+  Assets:Investment                                1000.00
+  Total Assets                                    -93.39
+
+LIABILITIES
+  Total Liabilities                                 0.00
+
+EQUITY
+  Retained Earnings Breakdown
+    Expenses                                           -7.47
+    Expenses:Entertainment                            -15.00
+    Expenses:Food                                     -55.99
+    Expenses:Transport                                -14.93
+  Current Period Net Income                       -93.39
+  Total Equity                                    -93.39
+
+CHECK
+  Total Assets                                    -93.39
+  Liabilities + Total Equity                      -93.39
+  Equation Status                             PASS
+=========================
+======================================================================
+Enter Command: ===== BALANCE SHEET =====
+Scope: Assets
+Report Currency: ORIGINAL TRANSACTION CURRENCIES
+
+ASSETS
+  Assets:Cash                                     -1105.00
+  Assets:Credit                                     -15.00
+  Assets:Investment                                1000.00
+  Total Assets                                   -120.00
+
+LIABILITIES
+  Total Liabilities                                 0.00
+
+EQUITY
+  Retained Earnings Breakdown
+  Current Period Net Income                         0.00
+  Total Equity                                      0.00
+
+CHECK
+  Total Assets                                   -120.00
+  Liabilities + Total Equity                        0.00
+  Equation Status                             FILTERED VIEW (may not balance)
+=========================
+======================================================================
+Enter Command: Enter Command: Error: Missing transaction ID or filter flags to delete.
+======================================================================
+Enter Command: Error: No valid filters provided. Use -begin, -end, -match, or -acc.
+======================================================================
+Enter Command: Successfully deleted 1 transaction(s) matching criteria.
+======================================================================
+Enter Command: Enter Command: Successfully deleted 1 transaction(s) matching criteria.
+======================================================================
+Enter Command: Error: null
+======================================================================
+Enter Command: Enter Command: Successfully deleted 2 transaction(s) matching criteria.
+======================================================================
+Enter Command: Error: null
+======================================================================
+Enter Command: ===== BALANCE SHEET =====
+Scope: ALL ACCOUNTS
+Report Currency: ORIGINAL TRANSACTION CURRENCIES
+
+ASSETS
+  Assets:Cash                                     -1010.00
+  Assets:Credit                                     -15.00
+  Assets:Investment                                1000.00
+  Total Assets                                    -25.00
+
+LIABILITIES
+  Total Liabilities                                 0.00
+
+EQUITY
+  Retained Earnings Breakdown
+    Expenses                                          -10.00
+    Expenses:Entertainment                            -15.00
+  Current Period Net Income                       -25.00
+  Total Equity                                    -25.00
+
+CHECK
+  Total Assets                                    -25.00
+  Liabilities + Total Equity                      -25.00
+  Equation Status                             PASS
+=========================
+======================================================================
+Enter Command: Enter Command: Enter Command: All transactions have been cleared.
+======================================================================
+Enter Command: Error: null
+======================================================================
+Enter Command: --- Transaction Manager Exited ---

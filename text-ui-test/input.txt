@@ -1,1 +1,69 @@
-James Gosling
+help
+
+uiassist -on
+
+add
+1
+01/01/2026
+SGD
+Office Lunch
+Expenses:Food 15
+Assets:Cash -15
+
+add
+2
+15/03/2026
+USD
+DAILYEXPENSE
+15
+Netflix
+
+uiassist -off
+
+
+add -date 01/01/2026 -desc "Office Lunch" -p "Expenses:Food 15" -p "Assets:Cash -15" -c SGD
+add -date 05/01/2026 -desc "Steak Dinner" -p "Expenses:Food 50" -p "Assets:Cash -50" -c SGD
+add -date 10/01/2026 -desc "Taxi to Work" -p "Expenses:Transport 20" -p "Assets:Cash -20" -c SGD
+
+add -date 01/02/2026 -desc "Morning Coffee" -p "Expenses:Food 5" -p "Assets:Cash -5" -c SGD
+
+add -date 15/03/2026 -desc "Netflix" -p "Expenses:Entertainment 15" -p "Assets:Credit -15" -c USD
+
+add -date 16/03/2026 -desc "Movies" -preset "DAILYEXPENSE 10" -c SGD
+add -date 20/03/2026 -desc "Buying Nvidia" -preset "BUYINGSTOCKS 1000" -c USD
+
+list
+list -acc Expenses:Food
+list -begin 01/01/2026 -end 31/01/2026
+list -begin 01/01/2026 -end 31/01/2026 -acc Expenses:Food
+list -match Lunch -to USD
+
+
+list -to EUR
+confirm 1
+list
+
+list -match Steak -to USD
+confirm all
+
+edit 1 -desc "Edited Office Lunch" -p "Expenses:Food 20" -p "Assets:Cash -20"
+
+balance
+balance -to USD
+balance -acc Assets
+
+delete
+delete abc
+delete -match Coffee
+
+delete -match Steak
+list
+
+delete -begin 01/01/2026 -end 15/01/2026
+list
+balance
+
+
+clear
+list
+exit
