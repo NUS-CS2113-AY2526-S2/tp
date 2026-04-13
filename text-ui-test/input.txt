@@ -1,1 +1,69 @@
-James Gosling
+help
+
+addsku n/PALLET-A l/A1
+addsku n/PALLET-B l/B2
+addsku n/PALLET-C l/C3
+addsku n/PALLET-D l/A2
+
+addsku n/PALLET-A l/C1
+addsku n/PALLET-D l/Z9
+addsku n/PALLET-E
+
+addskutask n/PALLET-A d/2027-04-01 p/HIGH t/restock widgets
+addskutask n/PALLET-A d/2027-04-05 p/MEDIUM t/count inventory
+addskutask n/PALLET-B d/2027-04-10 t/ship out
+addskutask n/PALLET-C d/2026-04-15 p/LOW t/inspect pallets
+
+addskutask n/GHOST-SKU d/2027-04-01 p/HIGH
+addskutask n/PALLET-A d/2027-04-01 p/URGENT
+addskutask n/PALLET-A
+
+edittask n/PALLET-A i/1 d/2026-05-01
+edittask n/PALLET-A i/1 p/MEDIUM t/updated desc
+edittask n/PALLET-A i/1
+edittask n/PALLET-A i/1 p/INVALID
+
+marktask n/PALLET-A i/1
+marktask n/PALLET-B i/1
+unmarktask n/PALLET-A i/1
+marktask n/PALLET-B i/1
+unmarktask n/PALLET-A i/1
+
+marktask n/PALLET-A i/99
+marktask n/GHOST-SKU i/1
+marktask n/PALLET-A i/abc
+marktask n/PALLET-A i/2147483648
+
+listtasks
+listtasks n/PALLET-A
+listtasks p/HIGH
+listtasks p/LOW
+listtasks l/A1
+listtasks l/C3
+
+listtasks p/CRITICAL
+listtasks l/Z9
+listtasks n/GHOST-SKU
+
+find n/PALLET-A
+find t/restock
+find n/PALLET-B t/ship i/1
+find t/nonexistent
+find n/PALLET-A i/99
+find
+
+deletetask n/PALLET-A i/2
+deletetask n/PALLET-A i/99
+deletesku n/PALLET-B
+deletesku n/GHOST-SKU
+
+listtasks
+
+editsku n/PALLET-A l/C2
+editsku n/PALLET-D l/B3
+editsku n/GHOST-SKU l/A1
+editsku n/PALLET-A l/Z9
+editsku n/PALLET-A
+editsku l/A1
+
+bye
