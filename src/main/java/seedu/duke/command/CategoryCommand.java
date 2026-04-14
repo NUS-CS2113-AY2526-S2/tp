@@ -1,0 +1,103 @@
+package seedu.duke.command;
+
+import seedu.duke.budget.Budget;
+import seedu.duke.category.CategoryManager;
+import seedu.duke.transaction.Expense;
+import seedu.duke.transactionlist.RecurringTransactionList;
+import seedu.duke.transactionlist.TransactionList;
+import seedu.duke.ui.Ui;
+import seedu.duke.transaction.Income;
+
+/**
+ * Handles the following list of commands:
+ * category add/NAME
+ * category remove/NAME
+ * category list
+ */
+public class CategoryCommand extends Command {
+
+    private final String action;
+    private final String name;
+    private final RecurringTransactionList recurringList;
+
+    /**
+     * Constructor for category command
+     * @param action add remove or list
+     * @param name name of the category provided, or empty string if category is list
+     * @param recurringList the recurring transaction list to check during category removal
+     */
+    public CategoryCommand(String action, String name, RecurringTransactionList recurringList) {
+        assert action != null : "Action must not be null";
+        assert name != null : "Name must not be null";
+        assert recurringList != null : "RecurringTransactionList must not be null";
+        this.action = action;
+        this.name = name;
+        this.recurringList = recurringList;
+    }
+
+    /**
+     * Executes one of the commands depending on the action 
+     * @param list The current list of transactions.
+     * @param budget Current budget
+     * @param ui The ui instance.
+     */
+    @Override
+    public void execute(TransactionList list, Budget budget, Ui ui) {
+        CategoryManager cm = CategoryManager.getInstance();
+        switch (action) {
+        case "add":
+            if (Expense.VALID_CATEGORIES.contains(name)) {
+                ui.showMessage("[ERROR!] '" + name + "' is already a built-in category.");
+            } else if (cm.addCustomCategory(name)) {
+                ui.showMessage("Custom category added: " + name);
+            } else {
+                ui.showMessage("[ERROR!] Category '" + name + "' already exists.");
+            }
+            break;
+        case "remove":
+            if (Expense.VALID_CATEGORIES.contains(name)) {
+                ui.showMessage("[ERROR!] Cannot remove built-in category '" + name + "'.");
+            } else {
+                boolean inUse = false;
+                for (int i = 0; i < list.size(); i++) {
+                    if (list.get(i).getCategory().equalsIgnoreCase(name)) {
+                        inUse = true;
+                        break;
+                    }
+                }
+                if (!inUse) {
+                    for (int i = 0; i < recurringList.size(); i++) {
+                        if (recurringList.get(i).getCategory().equalsIgnoreCase(name)) {
+                            inUse = true;
+                            break;
+                        }
+                    }
+                }
+                if (inUse) {
+                    ui.showMessage("[ERROR!] Cannot remove '" + name + "': it is used by existing"
+                                           + " transactions or recurring templates.");
+                } else if (cm.removeCustomCategory(name)) {
+                    ui.showMessage("Custom category removed: " + name);
+                } else {
+                    ui.showMessage("[ERROR!] Custom category '" + name + "' not found.");
+                }
+            }
+            break;
+        case "list":
+            ui.showMessage("Available income categories: " + Income.VALID_CATEGORIES
+                    + "\nAvailable expense categories: " + cm.getAllExpenseCategories());
+            break;
+        default:
+            ui.showMessage("Unknown category action: " + action);
+        }
+    }
+
+    /**
+     * Category has separate storage, return false to not trigger transaction save
+     * @return always false
+     */
+    @Override
+    public boolean isMutating() {
+        return false;
+    }
+}
