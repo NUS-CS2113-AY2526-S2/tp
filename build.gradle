@@ -16,6 +16,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    enableAssertions = true
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,7 +30,7 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.duke.SpendSwift")
 }
 
 shadowJar {
@@ -41,6 +42,7 @@ checkstyle {
     toolVersion = '10.2'
 }
 
-run{
+run {
     standardInput = System.in
+    jvmArgs '-ea'
 }

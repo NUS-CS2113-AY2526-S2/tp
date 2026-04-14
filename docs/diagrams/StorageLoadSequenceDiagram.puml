@@ -1,0 +1,59 @@
+@startuml
+hide footbox
+
+skinparam backgroundColor white
+skinparam sequenceMessageAlign center
+
+actor User
+
+box "Logic" #LightBlue
+    participant ":SpendSwift" as SpendSwift
+    participant ":Storage" as Storage
+end box
+
+box "Model (Data)" #LightPink
+    participant ":ExpenseList" as ExpenseList
+    participant ":Expense" as Expense
+end box
+
+box "UI" #LightGreen
+    participant ":Ui" as Ui
+end box
+
+== Load Phase (on startup) ==
+
+SpendSwift -> Storage : load(expenseList)
+activate Storage
+
+Storage -> Storage : open file (data/expenses.txt)
+
+loop for each line in file
+    alt BUDGET line
+        Storage -> ExpenseList : setBudget(amount)
+        activate ExpenseList
+        ExpenseList --> Storage
+        deactivate ExpenseList
+    else LOAN line
+        Storage -> Storage : parseLoanLine(line)
+        Storage -> ExpenseList : addLoan(loan)
+        activate ExpenseList
+        ExpenseList --> Storage
+        deactivate ExpenseList
+    else Expense line (4-field v2.0)
+        Storage -> Storage : parseLine(line)
+        create Expense
+        Storage -> Expense : new Expense(desc, amount, category, date)
+        activate Expense
+        Expense --> Storage : expense
+        deactivate Expense
+        Storage -> ExpenseList : addExpense(expense)
+        activate ExpenseList
+        ExpenseList --> Storage
+        deactivate ExpenseList
+    end
+end
+
+Storage --> SpendSwift : (loaded)
+deactivate Storage
+
+@enduml

@@ -1,9 +1,9 @@
-# About us
+# About Us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+|                                                                                              Display                                                                                               | Name | GitHub Profile | Portfolio |
+|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:----:|:--------------:|:---------:|
+| ![](https://media.licdn.com/dms/image/v2/D4D03AQHp_n7B4KGNtw/profile-displayphoto-scale_200_200/B4DZj.UVBRGgAY-/0/1756613400526?e=2147483647&v=beta&t=C0Zs7cVrrct5dGR0EoY4IidKZjmXJDzPf3OCkkdOux4) | Nishchay Sanghi | [Github](https://github.com/Nishchay2576) | [Portfolio](team/nishchay2576.md) |
+|                                                                        ![](https://via.placeholder.com/100.png?text=Annika)                                                                        | Annika Garg | [Github](https://github.com/annikagarg) | [Portfolio](team/annikagarg.md) |
+|                                                                        ![](https://via.placeholder.com/100.png?text=Trijal)                                                                        | Trijal Srimal | [Github](https://github.com/TrijalSrimal) | [Portfolio](team/trijalsrimal.md) |
+|                                                                                    ![](images/aryanpicture.png)                                                                                    | Aryan Yadav | [Github](https://github.com/aruyadav13) | [Portfolio](team/aruyadav13.md) |
+|                                  ![](https://img.freepik.com/premium-vector/cute-cool-boy-dabbing-pose-vector-icon_1022901-101047.jpg?semt=ais_hybrid&w=740&q=80)                                  | Krishna Bajaj | [Github](https://github.com/KrishnaBajaj1506) | [Portfolio](team/krishnabajaj1506.md) |
