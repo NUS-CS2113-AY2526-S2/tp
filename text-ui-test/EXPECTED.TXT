@@ -1,9 +1,19 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+Welcome to 
+  _______                   _ _______   _ 
+ |__   __|                 | |__   __| (_) 
+    | |_ __ __ ___   _____ | |  | |_ __ _  ___  
+    | | '__/ _` \ \ / / _ \| |  | | '__| |/ _ \ 
+    | | | | (_| |\ V /  __/| |  | | |  | | (_) |
+    |_|_|  \__,_| \_/ \___||_|  |_|_|  |_|\___/ 
 
-What is your name?
-Hello James Gosling
+How can I help you plan today?
+Commands: 
+addtrip, listtrip, opentrip, deletetrip, exporttrip, importtrip, 
+addactivity, listactivity, editactivity, deleteactivity, nextactivity, addremark, 
+setbudget, setexpense, setcurrency, budgetsummary, budgetchart, listexpense, setdailylimit,
+additem, listitems, checkitem, deleteitem, 
+help, exit
+No previous data found. Starting a new journey!
+> 
+Saving your travels...
+Goodbye! Happy Travels!
