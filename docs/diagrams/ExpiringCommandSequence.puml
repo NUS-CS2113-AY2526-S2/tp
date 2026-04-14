@@ -1,0 +1,65 @@
+@startuml
+skinparam ArrowFontStyle plain
+
+actor User
+participant ":PharmaTracker" as PharmaTracker
+participant ":Ui" as Ui
+participant "<<class>>\nPharmaTrackerParser" as Parser
+participant "c:ExpiringCommand" as ExpiringCommand
+participant "inv:Inventory" as Inventory
+
+User -> PharmaTracker : "expiring /days 14"
+activate PharmaTracker
+
+PharmaTracker -> Ui : readCommand()
+activate Ui
+Ui --> PharmaTracker : fullCommand
+deactivate Ui
+
+PharmaTracker -> Parser : parse(fullCommand)
+activate Parser
+
+alt no /days argument provided
+    create ExpiringCommand
+    Parser -> ExpiringCommand : new ExpiringCommand()
+    activate ExpiringCommand
+    ExpiringCommand --> Parser : c
+    deactivate ExpiringCommand
+else /days argument is negative
+    Parser -> Parser : throw PharmaTrackerException\n("Number of days must be a non-negative integer.")
+else valid /days argument provided
+    create ExpiringCommand
+    Parser -> ExpiringCommand : new ExpiringCommand(days)
+    activate ExpiringCommand
+    ExpiringCommand --> Parser : c
+    deactivate ExpiringCommand
+end
+
+Parser --> PharmaTracker : c
+deactivate Parser
+
+PharmaTracker -> ExpiringCommand : execute(inv, ui, customerList)
+activate ExpiringCommand
+
+ExpiringCommand -> Inventory : getMedications()
+activate Inventory
+Inventory --> ExpiringCommand : medicationList
+deactivate Inventory
+
+note over ExpiringCommand
+  For each medication, getExpiryDate() is called.
+  Medications with null or unparseable expiry are skipped.
+  Those before today go to expiredMeds;
+  those within the cutoff window go to expiringMeds.
+end note
+
+ExpiringCommand -> Ui : showExpiringMedications(expiredMeds, expiringMeds, days)
+activate Ui
+Ui --> ExpiringCommand
+deactivate Ui
+
+ExpiringCommand --> PharmaTracker
+deactivate ExpiringCommand
+
+deactivate PharmaTracker
+@enduml

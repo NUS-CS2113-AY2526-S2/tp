@@ -1,9 +1,50 @@
 Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+  _____  _                               _______              _
+ |  __ \| |                             |__   __|            | |
+ | |__) | |__   __ _ _ __ _ __ ___   __ _  | | _ __ __ _  ___| | _____ _ __
+ |  ___/| '_ \ / _` | '__| '_ ` _ \ / _` | | || '__/ _` |/ __| |/ / _ \ '__|
+ | |    | | | | (_| | |  | | | | | | (_| | | || | | (_| | (__|   <  __/ |
+ |_|    |_| |_|\__,_|_|  |_| |_| |_|\__,_| |_||_|  \__,_|\___|_|\_\___|_|
 
-What is your name?
-Hello James Gosling
+____________________________________________________________
+Welcome to Pharma Tracker!
+What can I do for you today?
+____________________________________________________________
+____________________________________________________________
+Please login or register to use PharmaTracker features.
+____________________________________________________________
+Enter command: Here are the possible features of PharmaTracker:
+--- Medication Commands ---
+ 1. Add Medication           (add /n NAME /d DOSAGE /q QUANTITY /e EXPIRY /t TAG)
+ 2. Delete Medication        (delete INDEX)
+ 3. Dispense Medication      (dispense INDEX /q QUANTITY [/c CUSTOMER_INDEX])
+ 4. List Inventory           (list)
+ 5. Find / Search Medication (find KEYWORD)
+ 6. View Medication Details  (view INDEX)
+ 7. Sort by Expiry Date      (sort)
+ 8. Print Description Label  (label INDEX)
+ 9. Update Medication        (update INDEX /n NAME /d DOSAGE /q QUANTITY /e EXPIRY /t TAG)
+10. Restock Medication       (restock INDEX /q QUANTITY)
+11. Low Stock Alert          (lowstock | lowstock /threshold NUMBER)
+12. Expiring Medications     (expiring | expiring /days NUMBER)
+13. Set Min Threshold        (set-threshold INDEX /threshold NUMBER)
+14. View Active Alerts       (alerts)
+15. Acknowledge Alert        (ack-alert ALERT_INDEX)
+16. View Alert History       (alert-history)
+17. Daily Dispense Log       (dispenselog | dispenselog /date YYYY-MM-DD)
+--- Customer Commands ---
+18. Add Customer             (add-customer /id CUSTOMER_ID /n NAME /p PHONE [/addr ADDRESS] [/allergy ALLERGY1,ALLERGY2,...])
+19. Delete Customer          (delete-customer INDEX)
+20. Update Customer          (update-customer INDEX [/n NAME] [/p PHONE] [/addr ADDRESS] [/allergy ALLERGY1,ALLERGY2,...])
+21. List Customers           (list-customers)
+22. Find Customer            (find-customer KEYWORD)
+23. View Customer            (view-customer INDEX)
+--- Authentication ---
+24. Register                 (register USERNAME /p PASSWORD)
+25. Login                    (login USERNAME /p PASSWORD)
+26. Logout                   (logout)
+--- General ---
+27. Viewing Help             (help)
+28. Exiting the Program      (exit)
+Enter command: Exiting Application
+Stay Healthy!
