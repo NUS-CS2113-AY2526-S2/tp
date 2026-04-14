@@ -1,0 +1,26 @@
+@startuml
+hide empty members
+skinparam packageStyle rectangle
+
+package "System Memory State (Step 5)" {
+    object "<u>applications:ArrayList<Application></u>" as apps {
+        size = 1
+    }
+
+    object "<u>app1:Application</u>" as app1 {
+        company = "Google"
+        position = "Software Engineer"
+        date = "2026-01-01"
+        status = "PENDING"
+        notes = ""
+        industryTags = [TECH]
+    }
+}
+
+apps --> app1 : index 0
+
+note right of apps
+  "app2" reference is removed from the ArrayList.
+  The Deleter returns the removed application to the CommandRunner.
+end note
+@enduml

@@ -1,0 +1,112 @@
+Hello from
+     _   ___   ____   ____   ___  _       ___   _____
+    | | / _ \ | __ ) |  _ \ |_ _|| |     / _ \ |_   _|
+ _  | || | | ||  _ \ | |_) | | | | |    | | | |  | |
+| |_| || |_| || |_) ||  __/  | | | |___ | |_| |  | |
+ \___/  \___/ |____/ |_|    |___||_____| \___/   |_|
+
+Welcome to JobPilot!
+Type 'help' to see all available commands!
+___________________________________________________________________________
+Available Commands:
+add c/COMPANY p/POSITION d/DATE                             Add a new job application
+edit INDEX [c/COMPANY] [p/POSITION] [d/DATE] [s/STATUS]     Edit existing application
+delete INDEX                                                Delete an application
+status INDEX [s/STATUS] [note/NOTE]                         Update application status and add a note
+filter s/STATUS                                             Filter applications by status
+tag INDEX add/TAG                                           Add a tag to an application
+tag INDEX remove/TAG                                        Remove a tag from an application
+list                                                        List all job applications
+sort                                                        Sort applications by date (default)
+sort date                                                   Sort applications by date
+sort company                                                Sort applications by company
+sort status                                                 Sort applications by status
+sort date reverse                                           Sort applications by date (descending)
+sort company reverse                                        Sort applications by company (descending)
+sort status reverse                                         Sort applications by status (descending)
+search c/COMPANY                                            Search applications by company
+search p/POSITION                                           Search applications by position
+search s/STATUS                                             Search applications by status
+help                                                        Show this message
+bye                                                         Exit the application
+___________________________________________________________________________
+Added: Google | SE manager | 2025-03-10 | PENDING
+___________________________________________________________________________
+Added: Amazon | Data Analyst | 2025-03-08 | PENDING
+___________________________________________________________________________
+Added: Microsoft | SDE Intern | 2025-03-12 | PENDING
+___________________________________________________________________________
+Here are your applications:
+1. Google | SE manager | 2025-03-10 | PENDING
+2. Amazon | Data Analyst | 2025-03-08 | PENDING
+3. Microsoft | SDE Intern | 2025-03-12 | PENDING
+___________________________________________________________________________
+Added tag: TECH -> Google | SE manager | 2025-03-10 | PENDING | Tags: [TECH]
+___________________________________________________________________________
+Added tag: FINANCE -> Amazon | Data Analyst | 2025-03-08 | PENDING | Tags: [FINANCE]
+___________________________________________________________________________
+Added tag: DATA -> Amazon | Data Analyst | 2025-03-08 | PENDING | Tags: [FINANCE, DATA]
+___________________________________________________________________________
+Added tag: TECH -> Microsoft | SDE Intern | 2025-03-12 | PENDING | Tags: [TECH]
+___________________________________________________________________________
+Added tag: INTERN -> Microsoft | SDE Intern | 2025-03-12 | PENDING | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Updated Status: Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+___________________________________________________________________________
+Updated Status: Amazon | Data Analyst | 2025-03-08 | INTERVIEW (Note: Case study prep) | Tags: [FINANCE, DATA]
+___________________________________________________________________________
+Updated Status: Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Found 1 application(s) matching 'c/google':
+1. Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+___________________________________________________________________________
+Found 1 application(s) matching 'c/micro':
+1. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Found 1 application(s) matching 'p/intern':
+1. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Found 1 application(s) matching 's/offer':
+1. Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+___________________________________________________________________________
+Sorted by submission date.
+Here are your applications:
+1. Amazon | Data Analyst | 2025-03-08 | INTERVIEW (Note: Case study prep) | Tags: [FINANCE, DATA]
+2. Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+3. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Here are your applications:
+1. Amazon | Data Analyst | 2025-03-08 | INTERVIEW (Note: Case study prep) | Tags: [FINANCE, DATA]
+2. Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+3. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Tag not found on this application!
+___________________________________________________________________________
+Deleted application:
+Amazon | Data Analyst | 2025-03-08 | INTERVIEW (Note: Case study prep) | Tags: [FINANCE, DATA]
+You have 2 application(s) left.
+___________________________________________________________________________
+Here are your applications:
+1. Google | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+2. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Updated application:
+Apple | SE manager | 2025-03-10 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+___________________________________________________________________________
+Updated application:
+Apple | SE manager | 2027-01-09 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+___________________________________________________________________________
+Here are your applications:
+1. Apple | SE manager | 2027-01-09 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+2. Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+___________________________________________________________________________
+Deleted application:
+Microsoft | SDE Intern | 2025-03-12 | PENDING (Note: Waiting for reply) | Tags: [TECH, INTERN]
+You have 1 application(s) left.
+___________________________________________________________________________
+Deleted application:
+Apple | SE manager | 2027-01-09 | OFFER (Note: Negotiate salary) | Tags: [TECH]
+You have 0 application(s) left.
+___________________________________________________________________________
+Bye! You added 3 application(s).
+___________________________________________________________________________

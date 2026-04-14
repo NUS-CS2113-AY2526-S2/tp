@@ -1,0 +1,31 @@
+@startuml
+hide empty members
+skinparam packageStyle rectangle
+
+package "System Memory State (Steps 1 to 4)" {
+    object "<u>applications:ArrayList<Application></u>" as apps {
+        size = 2
+    }
+
+    object "<u>app1:Application</u>" as app1 {
+        company = "Google"
+        position = "Software Engineer"
+        date = "2026-01-01"
+        status = "PENDING"
+        notes = ""
+        industryTags = [TECH]
+    }
+
+    object "<u>app2:Application</u>" as app2 {
+        company = "Amazon"
+        position = "Data Analyst"
+        date = "2026-01-01"
+        status = "PENDING"
+        notes = ""
+        industryTags = [TECH]
+    }
+
+    apps --> app1 : index 0
+    apps --> app2 : index 1
+}
+@enduml

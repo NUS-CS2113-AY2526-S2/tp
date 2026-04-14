@@ -1,9 +1,9 @@
 # About us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+Display |   Name   |            Github Profile            | Portfolio 
+--------|:--------:|:------------------------------------:|:---------:
+![](https://via.placeholder.com/100.png?text=Photo) | Labelle  | [Github](https://github.com/lab3ll3) | [Portfolio](team/lab3ll3.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Abigail  | [Github](https://github.com/abigailtong) | [Portfolio](team/abigailtong.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Jason Yan | [Github](https://github.com/Jas0n-yxy) | [Portfolio](team/Jas0n-yxy.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Guo Zicheng | [Github](https://github.com/gzc-ceg) | [Portfolio](team/gzc-ceg.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Rajesh Kumar Aswin |   [Github](https://github.com/Aswin-RajeshKumar)   | [Portfolio](team/aswin-rajeshkumar.md)
