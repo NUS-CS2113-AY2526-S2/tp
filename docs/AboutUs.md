@@ -1,9 +1,9 @@
 # About us
 
-Display | Name | Github Profile | Portfolio 
+Display | Name | Github Profile | Portfolio
 --------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+![](https://github.com/ryanzx-zone.png) | Ryan | [Github](https://github.com/ryanzx-zone) | [Portfolio](./team/ryanzx-zone.md)
+![](https://github.com/shiyong52.png) | Shi Yong | [Github](https://github.com/shiyong52) | [Portfolio](./team/shiyong52.md)
+![](https://github.com/Kailer811.png) | Kailer | [Github](https://github.com/Kailer811) | [Portfolio](./team/kailer811.md)
+![](https://github.com/brianerino.png) | Brian Lee | [Github](https://github.com/brianerino) | [Portfolio](./team/brianerino.md)
+![](./russell.png) | Russell  |       [Github](https://github.com/RNJH224)       | [Portfolio](./team/rnjh224.md)

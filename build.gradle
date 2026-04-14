@@ -10,9 +10,13 @@ repositories {
 }
 
 dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.0'
     testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.0'
 }
+
+compileJava.options.encoding = 'UTF-8'
+compileTestJava.options.encoding = 'UTF-8'
 
 test {
     useJUnitPlatform()
@@ -29,11 +33,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.pathlock.PathLock")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("pathlock")
     archiveClassifier.set("")
 }
 
@@ -43,4 +47,5 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
 }
