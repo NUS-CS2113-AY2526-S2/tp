@@ -1,9 +1,8 @@
-# About us
+# About Us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+| Display | Name | GitHub Profile | Portfolio |
+| ![]() | Manu Dagur | [GitHub](https://github.com/manudagur87) | [Portfolio](team/manudagur87.md) |
+| ![]() | Tan Pang | [GitHub](https://github.com/Tan-Pang) | [Portfolio](team/tan-pang.md) |
+| ![]() | Suwei Shrestha | [GitHub](https://github.com/Suwei02) | [Portfolio](team/suwei02.md) |
+| ![]() | Ayden van Etten | [GitHub](https://github.com/podledges) | [Portfolio](team/podledges.md) |
+| ![]() | Yonish | [GitHub](https://github.com/Yonish18) | [Portfolio](team/Yonish18.md) |
