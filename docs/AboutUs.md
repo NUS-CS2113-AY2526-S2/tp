@@ -1,9 +1,8 @@
 # About us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+Display |     Name      |                               Github Profile                                | Portfolio 
+--------|:-------------:|:---------------------------------------------------------------------------:|:---------:
+![](teamutils/GShubhan.jpg) | Shubhan Gabra |                    [Github](https://github.com/GShubhan)                    | [Portfolio](team/gshubhan.md)
+![](teamutils/placeholder.png) | Prerana Ravi Shankar | [Github](https://github.com/prerana-r11) | [Portfolio](team/prerana-r11.md)
+![](teamutils/aurosky.jpg) | XIAO Yanjing |                    [Github](https://github.com/Aurosky)                     | [Portfolio](team/aurosky.md)
+![](teamutils/shrabasti-c.png) | Chakraborty Shrabasti |                  [Github](https://github.com/shrabasti-c)                   | [Portfolio](team/shrabasti-c.md)

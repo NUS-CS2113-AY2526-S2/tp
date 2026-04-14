@@ -1,0 +1,56 @@
+@startuml
+skinparam Style strictuml
+skinparam SequenceMessageAlignment center
+
+actor "Santa" as Santa
+participant ":Parser" as Parser
+participant "command:ElfListCommand" as ElfListCommand
+participant ":elfList" as elfList
+participant "currentElf:Elf" as Elf
+participant "task:ElfTask" as ElfTask
+
+Santa -> Parser : "elflist"
+activate Parser
+
+Parser -> Parser : parseCommand("elflist")
+
+create ElfListCommand
+Parser -> ElfListCommand : new ElfListCommand()
+
+Parser -> ElfListCommand : execute()
+activate ElfListCommand
+
+opt elfList is empty
+    ElfListCommand --> Parser : "The elf list is empty."
+else elfList is not empty
+    loop for each Elf in elfList
+        ElfListCommand -> elfList : get(i)
+        activate elfList
+        elfList --> ElfListCommand : currentElf
+        deactivate elfList
+
+        ElfListCommand -> Elf : getName()
+        activate Elf
+        Elf --> ElfListCommand : name
+        deactivate Elf
+
+        ElfListCommand -> Elf : getTasks()
+        activate Elf
+        Elf --> ElfListCommand : taskList
+        deactivate Elf
+
+        loop for each ElfTask in taskList
+            ElfListCommand -> ElfTask : toString()
+            activate ElfTask
+            ElfTask --> ElfListCommand : taskString
+            deactivate ElfTask
+        end
+    end
+    ElfListCommand --> Parser : resultString
+    deactivate ElfListCommand
+end
+
+Parser --> Santa : "Here are all elves and their tasks: ..."
+deactivate Parser
+
+@enduml

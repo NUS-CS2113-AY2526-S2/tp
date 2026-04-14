@@ -1,0 +1,50 @@
+@startuml
+skinparam Style strictuml
+skinparam SequenceMessageAlignment center
+
+actor "Santa" as Santa
+participant ":Parser" as Parser
+participant "command:ResetCommand" as ResetCommand
+participant "childList:ChildList" as childList
+participant "elfList:ElfList" as elfList
+participant "todoList:TodoList" as todoList
+
+Santa -> Parser : "reset"
+activate Parser
+
+Parser -> Parser : parseCommand("reset")
+
+create ResetCommand
+Parser -> ResetCommand : new ResetCommand(todoList)
+Parser -> Parser : pendingCommand = ResetCommand
+Parser --> Santa : "WARNING: This will wipe ALL data..."
+deactivate Parser
+
+Santa -> Parser : "confirm"
+activate Parser
+Parser -> ResetCommand : execute()
+activate ResetCommand
+note over ResetCommand : isFinalized = false
+
+ResetCommand -> childList : clear()
+activate childList
+childList --> ResetCommand
+deactivate childList
+
+ResetCommand -> elfList : clear()
+activate elfList
+elfList --> ResetCommand
+deactivate elfList
+
+ResetCommand -> todoList : clear()
+activate todoList
+todoList --> ResetCommand
+deactivate todoList
+
+ResetCommand --> Parser : MESSAGE_SUCCESS
+deactivate ResetCommand
+
+Parser --> Santa : "Ho ho ho! The system has been fully reset."
+deactivate Parser
+
+@enduml

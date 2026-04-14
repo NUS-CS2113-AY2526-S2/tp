@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 600
+
+actor ":Santa" as Santa
+participant ":Parser" as Parser
+participant ":ReassignCommand" as ReassignCommand
+participant ":Command" as Command
+participant ":Child" as Child
+
+Santa -> Parser : reassign 1 l/nice
+activate Parser
+
+Parser -> ReassignCommand : new ReassignCommand(1, "nice")
+activate ReassignCommand
+
+ReassignCommand -> Command : setData(childList, elfList, isFinalized)
+activate Command
+Command --> ReassignCommand
+deactivate Command
+
+ReassignCommand -> Child : setListAssignment("nice")
+activate Child
+Child --> ReassignCommand
+deactivate Child
+
+ReassignCommand --> Parser : "Tom has been reassigned to the nice list!"
+deactivate ReassignCommand
+
+Parser --> Santa : "Tom has been reassigned to the nice list!"
+deactivate Parser
+@enduml
