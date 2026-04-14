@@ -1,0 +1,42 @@
+@startuml SaveDataSequenceDiagram
+participant ":FitLogger" as FL
+participant "command:ExitCommand" as CMD
+participant ":Storage" as ST
+participant "writer:FileWriter" as FW
+
+FL -> CMD : execute(storage, workouts, ui, profile)
+activate CMD
+
+CMD -> ST : saveData(workouts, profile)
+activate ST
+
+ST -> FW ** : new FileWriter(file)
+
+ST -> FW : write(profile.toFileFormat())
+activate FW
+FW --> ST
+deactivate FW
+
+loop for each workout
+    ST -> FW : write(workout.toFileFormat())
+    activate FW
+    FW --> ST
+    deactivate FW
+end
+
+ST -> FW : close()
+activate FW
+FW --> ST
+deactivate FW
+
+ST --> CMD : true
+deactivate ST
+
+CMD -> FL : showGoodbye()
+activate FL
+FL --> CMD
+deactivate FL
+
+CMD --> FL
+deactivate CMD
+@enduml
