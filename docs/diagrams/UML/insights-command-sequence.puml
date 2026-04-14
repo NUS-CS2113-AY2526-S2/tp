@@ -1,0 +1,19 @@
+@startuml
+title /insights Sequence
+
+autoactivate on
+actor User
+participant ":Ui" as Ui
+participant ":CG2StocksTracker" as CG2StocksTracker
+participant ":Parser" as Parser
+participant ":PortfolioBook" as PortfolioBook
+participant ":Portfolio" as Portfolio
+User -> Ui : /insights [~--type] [~--top] [~--chart]
+Ui -> CG2StocksTracker : command text
+CG2StocksTracker -> Parser : parse(...)
+Parser --> CG2StocksTracker : INSIGHTS(rawOptions)
+CG2StocksTracker -> CG2StocksTracker : parseInsightsOptions(rawOptions)
+CG2StocksTracker -> PortfolioBook : getActivePortfolio()
+PortfolioBook --> CG2StocksTracker : Portfolio
+CG2StocksTracker -> Ui : showInsightsTable(portfolio, filterType, topN, showChart)
+@enduml

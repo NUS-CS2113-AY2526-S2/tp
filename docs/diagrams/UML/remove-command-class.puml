@@ -1,0 +1,44 @@
+@startuml
+title Remove Command Class View
+hide circles
+
+class Parser {
+  + parse(input: String): ParsedCommand
+}
+
+class ParsedCommand {
+  + assetType(): AssetType
+  + ticker(): String
+  + quantity(): Double
+  + price(): Double
+  + totalFees(): double
+}
+
+class CG2StocksTracker {
+  + run()
+}
+
+class Portfolio {
+  + removeHolding(...): RemoveResult
+}
+
+class Holding {
+  + getLastPrice(): Double
+  + removeQuantity(quantityToRemove: double, sellPrice: double, totalFees: double): double
+}
+
+class Storage {
+  + save(portfolioBook: PortfolioBook)
+  + saveWatchlist(watchlist: Watchlist)
+}
+
+class Ui {
+  + showMessage(message: String)
+}
+
+CG2StocksTracker ..> ParsedCommand : totalFees()
+CG2StocksTracker ..> Portfolio : removeHolding(...)
+Portfolio *-- Holding
+CG2StocksTracker ..> Storage : save()
+CG2StocksTracker ..> Ui : showMessage(...)
+@enduml

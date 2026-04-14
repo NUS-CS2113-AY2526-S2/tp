@@ -1,0 +1,64 @@
+@startuml
+title Command Execution Sequence (Parser + ParsedCommand + Linked Components)
+
+autoactivate on
+actor User
+participant ":Ui" as Ui
+participant ":CG2StocksTracker" as App
+participant ":Parser" as Parser
+participant ":ParsedCommand" as Cmd
+participant ":PortfolioBook" as Book
+participant ":Portfolio" as Portfolio
+participant ":Storage" as Storage
+User -> Ui: types command
+App -> Ui: readCommand()
+Ui --> App: command text
+
+App -> Parser: parse(input)
+alt invalid syntax/options
+    Parser --> App: throws AppException
+    App -> Ui: showError(message)
+else valid command
+    Parser --> App: Cmd
+
+    alt LIST
+        alt has active portfolio
+            App -> Book: getActivePortfolio()
+            Book --> App: Portfolio
+            App -> Portfolio: read holdings/query by filter
+            App -> Ui: showHoldings(...)
+        else no active portfolio
+            App -> Book: getPortfolios()
+            App -> Ui: showPortfolios(...)
+        end
+    else VALUE
+        App -> Book: getActivePortfolio()
+        Book --> App: Portfolio
+        App -> Ui: showPortfolioValue(portfolio)
+    else ADD
+        App -> Book: getActivePortfolio()
+        Book --> App: Portfolio
+        App -> Portfolio: addHolding(type,ticker,qty,price,fees)
+        Portfolio --> App: updated qty
+        App -> Storage: save(book)
+        Storage --> App: ok
+        App -> Ui: show added/updated message
+    else REMOVE
+        App -> Book: getActivePortfolio()
+        Book --> App: Portfolio
+        App -> Portfolio: removeHolding(type,ticker,qty?,price?,fees)
+        Portfolio --> App: RemoveResult
+        App -> Storage: save(book)
+        Storage --> App: ok
+        App -> Ui: show sold + realized P&L
+    else SETMANY
+        App -> Book: getActivePortfolio()
+        Book --> App: Portfolio
+        App -> Storage: loadPriceUpdates(csv, portfolio)
+        Storage --> App: BulkUpdateResult
+        App -> Storage: save(book)
+        Storage --> App: ok
+        App -> Ui: show bulk update summary
+    end
+end
+@enduml

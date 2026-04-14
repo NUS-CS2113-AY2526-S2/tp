@@ -1,1 +1,45 @@
-James Gosling
+/help
+/create RishPortfolio
+/list --portfolios
+/use RishPortfolio
+/add --type STOCK --ticker VOO --qty 1 --price 300
+/add --type STOCK --ticker VOO --qty 0.5 --price 360
+/add --type ETF --ticker QQQ --qty 2 --price 400
+/add --type BOND --ticker BND --qty 3 --price 80
+/list --stock
+/list --etf
+/list --bond
+/list
+/value
+/set --ticker VOO --price 600
+/value
+/remove --type STOCK --ticker VOO --qty 0.5 --price 620
+/value
+/remove --type STOCK --ticker VOO --qty 0.5
+/value
+/remove --type STOCK --ticker VOO
+/value
+/remove --type ETF --ticker QQQ --price 405
+/value
+/setmany --file text-ui-test/prices.csv
+/value
+/list --bond
+/list --portfolios
+/list
+/create " "
+/add --type stock --ticker bad --qty NaN --price 100
+/add --type stock --ticker bad --qty 1 --price Infinity
+/add --type etf --ticker asd --qty --price 100
+/add --type etf --ticker asd --qty --price
+/watch add --type etf --ticker SPY
+/watch add --type etf --ticker SPY --price 500
+/watch buy --type etf --ticker SPY --qty 2 --portfolio RishPortfolio
+/add --type stock --ticker VOO --qty 1 --price 300
+/add --type etf --ticker VOO --qty 1 --price 310
+/set --ticker VOO --price 650
+/value
+/insights
+/insights --type stock
+/insights --top 2
+/insights --chart
+/exit

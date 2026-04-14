@@ -1,0 +1,27 @@
+'@@author RishabhShenoy03
+@startuml
+title /list Sequence
+
+autoactivate on
+actor User
+participant ":Ui" as Ui
+participant ":CG2StocksTracker" as CG2StocksTracker
+participant ":Parser" as Parser
+participant ":PortfolioBook" as PortfolioBook
+participant ":Portfolio" as Portfolio
+User -> Ui : /list [variant]
+CG2StocksTracker -> Ui : readCommand()
+Ui --> CG2StocksTracker : command text
+CG2StocksTracker -> Parser : parse(...)
+Parser --> CG2StocksTracker : LIST(listTarget)
+
+alt portfolios view
+  CG2StocksTracker -> Ui : showPortfolioSummaries(book)
+else filtered holdings view
+  CG2StocksTracker -> PortfolioBook : getActivePortfolio()
+  PortfolioBook --> CG2StocksTracker : Portfolio
+  CG2StocksTracker -> Ui : showHoldings(portfolio, filter)
+else default view
+  CG2StocksTracker -> Ui : showHoldings(active) or showPortfolios(book)
+end
+@enduml

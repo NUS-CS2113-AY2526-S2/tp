@@ -1,0 +1,18 @@
+@startuml
+title Help Command Class View
+hide circles
+
+class Parser {
+  + parse(input: String): ParsedCommand
+}
+
+class CG2StocksTracker {
+  + run()
+}
+
+class Ui {
+  + showHelp()
+}
+
+CG2StocksTracker ..> Ui : showHelp()
+@enduml
