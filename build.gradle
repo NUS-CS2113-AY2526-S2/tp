@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'application'
     id 'checkstyle'
+    id 'jacoco'
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
@@ -16,7 +17,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
-
+    enableAssertions = true
     testLogging {
         events "passed", "skipped", "failed"
 
@@ -29,11 +30,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.equipmentmaster.EquipmentMaster")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("EquipmentMaster")
     archiveClassifier.set("")
 }
 
@@ -43,4 +44,12 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
+}
+
+jacocoTestReport {
+    reports {
+        html.required = true
+        xml.required = true
+    }
 }
