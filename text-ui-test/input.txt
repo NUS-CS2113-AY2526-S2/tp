@@ -1,1 +1,46 @@
-James Gosling
+list
+add c/Shopee r/Backend Intern d/2023-11-30 ct/Johns
+add c/NUS r/TA ct/Prof X
+add r/Hehe r/Backend Intern d/2023-33-11 ct/Johns
+add c/NUS r/TA ct/ d/
+add r/Embedded c/Micron d/2027-01-01
+add c/NUS r/TA d/
+list
+delete 4
+delete -1
+edit 2 c/NUS School of Computing r/Teaching Assistant ct/Prof Xavier s/Applied
+edit 1 d/2024-12-31
+edit 2xc s/Accepted
+edit 123213
+edit 5 s/Rejected
+list
+filter r/Teaching Assistant
+filter c/cro
+filter ct/Prof Xavier
+filter d/2025-01-01
+filter s/Pending
+filter c/Ghosted
+filter c/Google r/Intern
+delete 1
+add c/ShopBack r/SE d/2025-11-11 ct/Harim
+add r/HE c/NVIDIA d/2026-03-27 ct/Prof X
+add r/Sales c/Shopee d/2030-10-23 ct/Prof Y
+add r/Marketing c/Micron ct/Limux
+list
+sort by/NAME
+sort by/DEADLINE ASCS
+sort by/ROLE DESC DESC DESC
+sort by/DEADLINE NONNULL DESC
+sort by/CONTACT NONNULL
+sort by/STATUS
+add c/Google r/Intern
+add c/Meta r/Engineer
+archive 1
+list
+undo
+list
+edit 2 s/Applied
+list
+undo
+list
+undo extra

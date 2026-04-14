@@ -1,0 +1,49 @@
+@startuml
+hide footbox
+
+participant ":InternTrack" as InternTrack
+participant ":Parser" as Parser
+participant ":ApplicationList" as ApplicationList
+participant ":Ui" as Ui
+participant ":Storage" as Storage
+
+[-> InternTrack : handleCommand("edit ...", userApplications, undoHistory)
+activate InternTrack
+
+InternTrack -> InternTrack : handleEditCommand(line, userApplications, undoHistory)
+
+InternTrack -> Parser : parseEditIndex(line)
+activate Parser
+Parser --> InternTrack : index
+deactivate Parser
+
+InternTrack -> Parser : parseEditDetails(line)
+activate Parser
+create "editDetails:EditDetails" as EditDetails
+Parser -> EditDetails : EditDetails(company, role, deadline, contact, status)
+activate EditDetails
+EditDetails --> Parser : editDetails
+deactivate EditDetails
+Parser --> InternTrack : editDetails
+deactivate Parser
+
+InternTrack -> InternTrack : saveStateForUndo(userApplications, undoHistory)
+
+InternTrack -> ApplicationList : editApplication(userApplications, index, editDetails)
+activate ApplicationList
+ApplicationList --> InternTrack : updatedApplication
+deactivate ApplicationList
+
+InternTrack -> Ui : printEditApplication(updatedApplication, index, editDetails)
+activate Ui
+Ui --> InternTrack
+deactivate Ui
+
+InternTrack -> Storage : saveApplications(userApplications)
+activate Storage
+Storage --> InternTrack
+deactivate Storage
+
+[<-- InternTrack
+deactivate InternTrack
+@enduml

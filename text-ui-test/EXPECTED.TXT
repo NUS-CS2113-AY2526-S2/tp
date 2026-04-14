@@ -1,9 +1,238 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
-
-What is your name?
-Hello James Gosling
+____________________________________________________________
+ Hello! I'm InternTrack
+ What can I do for you?
+____________________________________________________________
+____________________________________________________________
+You have not applied for any roles yet, start applying now!
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Shopee - Backend Intern (Deadline: 2023-11-30, Contact: Johns, Status: Pending)
+Now you have 1 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  NUS - TA (Contact: Prof X, Status: Pending)
+Now you have 2 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Date must be in YYYY-MM-DD format.Invalid month: 33. Month must be between 1 and 12.
+____________________________________________________________
+____________________________________________________________
+Contact name cannot be empty.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Micron - Embedded (Deadline: 2027-01-01, Status: Pending)
+Now you have 3 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Deadline date cannot be empty.
+____________________________________________________________
+____________________________________________________________
+You have applied for 3 roles
+1. Backend Intern at Shopee is Pending. Apply by 2023-11-30. Contact with Johns.
+2. TA at NUS is Pending. Contact with Prof X.
+3. Embedded at Micron is Pending. Apply by 2027-01-01.
+____________________________________________________________
+____________________________________________________________
+Active application index is out of range. Use list to view the available active application indices.
+____________________________________________________________
+____________________________________________________________
+Application index must be greater than 0.
+____________________________________________________________
+____________________________________________________________
+Nice! I've updated application 2:
+  NUS School of Computing - Teaching Assistant (Contact: Prof Xavier, Status: Applied)
+____________________________________________________________
+____________________________________________________________
+Nice! I've updated application 1:
+  Shopee - Backend Intern (Deadline: 2024-12-31, Contact: Johns, Status: Pending)
+____________________________________________________________
+____________________________________________________________
+Application index must be a valid number.
+____________________________________________________________
+____________________________________________________________
+Use format: edit INDEX [c/COMPANY] [r/ROLE] [d/DEADLINE] [ct/CONTACT] [s/STATUS]
+____________________________________________________________
+____________________________________________________________
+Active application index is out of range. Use list to view the available active application indices.
+____________________________________________________________
+____________________________________________________________
+You have applied for 3 roles
+1. Backend Intern at Shopee is Pending. Apply by 2024-12-31. Contact with Johns.
+2. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+3. Embedded at Micron is Pending. Apply by 2027-01-01.
+____________________________________________________________
+____________________________________________________________
+You have 1 application matching role Teaching Assistant.
+2. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+____________________________________________________________
+____________________________________________________________
+You have 1 application matching company cro.
+3. Embedded at Micron is Pending. Apply by 2027-01-01.
+____________________________________________________________
+____________________________________________________________
+You have 1 application matching contact Prof Xavier.
+2. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+____________________________________________________________
+____________________________________________________________
+You have 1 application matching deadline on or before 2025-01-01.
+1. Backend Intern at Shopee is Pending. Apply by 2024-12-31. Contact with Johns.
+____________________________________________________________
+____________________________________________________________
+You have 2 applications matching status Pending.
+1. Backend Intern at Shopee is Pending. Apply by 2024-12-31. Contact with Johns.
+3. Embedded at Micron is Pending. Apply by 2027-01-01.
+____________________________________________________________
+____________________________________________________________
+No applications found matching company Ghosted.
+____________________________________________________________
+____________________________________________________________
+Filter command accepts exactly one field.
+____________________________________________________________
+____________________________________________________________
+Noted. I've removed this application:
+  1. Shopee - Backend Intern (Deadline: 2024-12-31, Contact: Johns, Status: Pending)
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  ShopBack - SE (Deadline: 2025-11-11, Contact: Harim, Status: Pending)
+Now you have 3 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  NVIDIA - HE (Deadline: 2026-03-27, Contact: Prof X, Status: Pending)
+Now you have 4 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Shopee - Sales (Deadline: 2030-10-23, Contact: Prof Y, Status: Pending)
+Now you have 5 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Micron - Marketing (Contact: Limux, Status: Pending)
+Now you have 6 applications in the list.
+____________________________________________________________
+____________________________________________________________
+You have applied for 6 roles
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+____________________________________________________________
+____________________________________________________________
+Wrong sort criteria, use either these: ROLE, COMPANY, DEADLINE, CONTACT, STATUS
+____________________________________________________________
+____________________________________________________________
+Wrong flag, use either these: DESC, NONNULL
+____________________________________________________________
+____________________________________________________________
+The application list has been sorted by role in descending order.
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+____________________________________________________________
+____________________________________________________________
+The application list has been sorted by deadline in descending order with null entries removed.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+____________________________________________________________
+____________________________________________________________
+The application list has been sorted by contact in ascending order with null entries removed.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+6. Marketing at Micron is Pending. Contact with Limux.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+____________________________________________________________
+____________________________________________________________
+The application list has been sorted by status in ascending order.
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Google - Intern (Status: Pending)
+Now you have 7 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Got it. I've added this application:
+  Meta - Engineer (Status: Pending)
+Now you have 8 applications in the list.
+____________________________________________________________
+____________________________________________________________
+Nice! I've archived application 1:
+  [Archived] NUS School of Computing - Teaching Assistant (Contact: Prof Xavier, Status: Applied)
+____________________________________________________________
+____________________________________________________________
+You have applied for 7 roles
+1. Embedded at Micron is Pending. Apply by 2027-01-01.
+2. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+3. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+4. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+5. Marketing at Micron is Pending. Contact with Limux.
+6. Intern at Google is Pending.
+7. Engineer at Meta is Pending.
+____________________________________________________________
+____________________________________________________________
+Done. I've undone the most recent change.
+____________________________________________________________
+____________________________________________________________
+You have applied for 8 roles
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+7. Intern at Google is Pending.
+8. Engineer at Meta is Pending.
+____________________________________________________________
+____________________________________________________________
+Nice! I've updated application 2:
+  Micron - Embedded (Deadline: 2027-01-01, Status: Applied)
+____________________________________________________________
+____________________________________________________________
+You have applied for 8 roles
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+2. Embedded at Micron is Applied. Apply by 2027-01-01.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+7. Intern at Google is Pending.
+8. Engineer at Meta is Pending.
+____________________________________________________________
+____________________________________________________________
+Done. I've undone the most recent change.
+____________________________________________________________
+____________________________________________________________
+You have applied for 8 roles
+1. Teaching Assistant at NUS School of Computing is Applied. Contact with Prof Xavier.
+2. Embedded at Micron is Pending. Apply by 2027-01-01.
+3. SE at ShopBack is Pending. Apply by 2025-11-11. Contact with Harim.
+4. HE at NVIDIA is Pending. Apply by 2026-03-27. Contact with Prof X.
+5. Sales at Shopee is Pending. Apply by 2030-10-23. Contact with Prof Y.
+6. Marketing at Micron is Pending. Contact with Limux.
+7. Intern at Google is Pending.
+8. Engineer at Meta is Pending.
+____________________________________________________________
+____________________________________________________________
+Use format: undo
+____________________________________________________________
+____________________________________________________________
+Bye. Hope to see you again soon!
+____________________________________________________________

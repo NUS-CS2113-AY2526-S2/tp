@@ -7,11 +7,11 @@
 /.gradle/
 /build/
 src/main/resources/docs/
-
+src/main/java/seedu/interntrack/*.class
 # MacOS custom attributes files created by Finder
 .DS_Store
 *.iml
 bin/
-
+data/
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
