@@ -1,0 +1,164 @@
+package seedu.inventorydock.parser;
+
+import org.junit.jupiter.api.Test;
+import seedu.inventorydock.exception.InventoryDockException;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class AddItemCommandParserTest {
+    @Test
+    public void handleFruit_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 qty/3 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        assertDoesNotThrow(() -> parser.handleFruit(input));
+    }
+
+    @Test
+    public void handleFruit_missingItemField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits bin/A-10 qty/3 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: item/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_missingCategoryField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "item/apple bin/A-10 qty/3 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: category/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_missingBinField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple qty/3 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: bin/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_missingQuantityField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: qty/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_missingExpiryDateField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 qty/3 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: expiryDate/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_missingRipenessField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 qty/3 "
+                + "expiryDate/2026-03-20";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Missing required field: isRipe/", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_wrongFieldOrder_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple qty/3 bin/A-10 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("Fields must follow the correct order. Run 'help' for supported command.", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_nonIntegerQuantity_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 qty/hi "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("quantity must be an integer.", e.getMessage());
+    }
+
+    @Test
+    public void handleFruit_nonPositiveQuantity_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/fruits item/apple bin/A-10 qty/-3 "
+                + "expiryDate/2026-03-20 isRipe/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleFruit(input));
+        assertEquals("quantity must be a positive integer.", e.getMessage());
+    }
+
+    @Test
+    public void handleSnack_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/snacks item/chips bin/S-07 qty/6 "
+                + "expiryDate/2026-06-01 isCrunchy/true";
+        assertDoesNotThrow(() -> parser.handleSnack(input));
+    }
+
+    @Test
+    public void handleVegetables_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/vegetables item/spinach bin/V-01 qty/4 "
+                + "expiryDate/2026-03-18 isLeafy/true";
+        assertDoesNotThrow(() -> parser.handleVegetables(input));
+    }
+
+    @Test
+    public void handleDrinks_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/drinks item/cola bin/D-02 qty/8 "
+                + "expiryDate/2026-05-10 isCarbonated/true";
+        assertDoesNotThrow(() -> parser.handleDrinks(input));
+    }
+
+    @Test
+    public void handleMeat_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/meat item/beef bin/M-02 qty/6 "
+                + "expiryDate/2026-04-11 isFrozen/true";
+        assertDoesNotThrow(() -> parser.handleMeat(input));
+    }
+
+    @Test
+    public void handleAccessories_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/accessories item/mug bin/A-04 qty/4 "
+                + "expiryDate/2027-01-01 isFragile/true";
+        assertDoesNotThrow(() -> parser.handleAccessories(input));
+    }
+
+    @Test
+    public void handleToiletries_validInput_success() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/toiletries item/shampoo bin/E-02 qty/15 "
+                + "expiryDate/2026-03-20 isLiquid/true";
+        assertDoesNotThrow(() -> parser.handleToiletries(input));
+    }
+
+    @Test
+    public void handleToiletries_missingExpiryDateField_throwsException() {
+        AddItemCommandParser parser = new AddItemCommandParser();
+        String input = "category/toiletries item/shampoo bin/E-02 qty/15 isLiquid/true";
+        InventoryDockException e = assertThrows(InventoryDockException.class,
+                () -> parser.handleToiletries(input));
+        assertEquals("Missing required field: expiryDate/", e.getMessage());
+    }
+}

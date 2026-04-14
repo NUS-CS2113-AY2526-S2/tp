@@ -1,0 +1,48 @@
+@startuml
+title Sequence Diagram for SortCommand (Sorting Preparation)
+
+autonumber
+hide footbox
+
+participant ":SortCommand" as SortCommand
+participant ":Inventory" as Inventory
+participant ":Category" as Category
+
+SortCommand -> SortCommand: getSortedItemsByCategory(inventory)
+activate SortCommand
+
+SortCommand -> Inventory: getCategories()
+activate Inventory
+Inventory --> SortCommand: categories
+deactivate Inventory
+
+loop for each category
+    SortCommand -> Category: getItems()
+    activate Category
+    Category --> SortCommand: item list
+    deactivate Category
+
+    SortCommand -> SortCommand: create copied item list
+    activate SortCommand
+    SortCommand --> SortCommand: copied list
+    deactivate SortCommand
+
+    SortCommand -> SortCommand: get comparator for sort type
+    activate SortCommand
+    SortCommand --> SortCommand: comparator
+    deactivate SortCommand
+
+    SortCommand -> SortCommand: sort copied list
+    activate SortCommand
+    SortCommand --> SortCommand: sorted items
+    deactivate SortCommand
+
+    SortCommand -> SortCommand: add sorted items to result
+    activate SortCommand
+    SortCommand --> SortCommand: result updated
+    deactivate SortCommand
+end
+
+SortCommand --> SortCommand: sortedItemsByCategory
+deactivate SortCommand
+@enduml

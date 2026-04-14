@@ -1,0 +1,37 @@
+@startuml
+title Sequence Diagram for FindItemByQtyCommand (Result Display)
+
+autonumber
+hide footbox
+
+actor User
+participant ":FindItemByQtyCommand" as FindItemByQtyCommand
+participant ":UI" as UI
+
+activate FindItemByQtyCommand
+alt no matches found
+    FindItemByQtyCommand -> UI: formatNoItemsFoundMessage("with quantity: " + qtyInput)
+    activate UI
+    UI --> FindItemByQtyCommand: noItemsMessage
+    FindItemByQtyCommand -> UI: showMessage(noItemsMessage)
+    UI --> FindItemByQtyCommand: no-match message displayed
+    deactivate UI
+    FindItemByQtyCommand --> User: no-match message shown
+else matches found
+    FindItemByQtyCommand -> UI: formatFoundItemsMessage(matches.size(), "with quantity '" + qtyInput + "'")
+    activate UI
+    UI --> FindItemByQtyCommand: foundItemsMessage
+    FindItemByQtyCommand -> UI: showDivider()
+    FindItemByQtyCommand -> UI: formatFindResultsHeader("with quantity: " + qtyInput)
+    UI --> FindItemByQtyCommand: resultsHeader
+    FindItemByQtyCommand -> UI: showMessage(resultsHeader)
+    FindItemByQtyCommand -> UI: showNumberedList(matches)
+    FindItemByQtyCommand -> UI: showDivider()
+    UI --> FindItemByQtyCommand: matching items displayed
+    deactivate UI
+    FindItemByQtyCommand --> User: matching items shown
+end
+deactivate FindItemByQtyCommand
+@enduml
+
+

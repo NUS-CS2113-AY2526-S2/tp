@@ -1,0 +1,29 @@
+@startuml
+title Sequence Diagram for FindItemByExpiryDateCommand (Result Display)
+
+autonumber
+hide footbox
+
+actor User
+participant ":FindItemByExpiryDateCommand" as FindItemByExpiryDateCommand
+participant ":UI" as UI
+
+activate FindItemByExpiryDateCommand
+alt no matching items found
+    FindItemByExpiryDateCommand -> UI: showMessage("No items found ...")
+    activate UI
+    UI --> FindItemByExpiryDateCommand: message displayed
+    deactivate UI
+    FindItemByExpiryDateCommand --> User: no-match message shown
+else else
+    FindItemByExpiryDateCommand -> UI: showDivider()
+    activate UI
+    FindItemByExpiryDateCommand -> UI: showMessage("Items expiring by ...")
+    FindItemByExpiryDateCommand -> UI: showNumberedList(matches)
+    FindItemByExpiryDateCommand -> UI: showDivider()
+    UI --> FindItemByExpiryDateCommand: results displayed
+    deactivate UI
+    FindItemByExpiryDateCommand --> User: matching items shown
+end
+deactivate FindItemByExpiryDateCommand
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+title Object Diagram for HelpCommand Feature
+hide circle
+left to right direction
+
+object "<u>cmd:HelpCommand</u>" as command {
+  arguments = ""
+}
+object "<u>:UI</u>" as ui
+
+command --> ui : delegates to >
+@enduml

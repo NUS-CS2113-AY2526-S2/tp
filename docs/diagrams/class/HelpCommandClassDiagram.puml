@@ -1,0 +1,29 @@
+@startuml
+title Class Diagram for HelpCommand Feature
+skinparam classAttributeIconSize 0
+hide circle
+left to right direction
+
+class "{abstract}\nCommand" as Command {
+  + execute(inventory: Inventory, ui: UI)
+}
+
+class Parser {
+  + parse(input: String)
+}
+
+class HelpCommand {
+  - arguments: String
+  + HelpCommand(arguments: String)
+  + execute(inventory: Inventory, ui: UI)
+}
+
+class UI {
+  + showHelp()
+  + showError(label: String, message: String)
+}
+
+Command <|-- HelpCommand
+Parser ..> HelpCommand : creates
+HelpCommand --> UI : delegates to
+@enduml
