@@ -29,7 +29,7 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.duke.Resumake")
 }
 
 shadowJar {
@@ -39,6 +39,11 @@ shadowJar {
 
 checkstyle {
     toolVersion = '10.2'
+}
+
+run{
+    standardInput = System.in
+    enableAssertions = true
 }
 
 run{
