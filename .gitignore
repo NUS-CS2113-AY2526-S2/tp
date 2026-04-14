@@ -3,6 +3,9 @@
 /out/
 /*.iml
 
+# Ignore all compiled Java files
+*.class
+
 # Gradle build files
 /.gradle/
 /build/
@@ -15,3 +18,9 @@ bin/
 
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
+text-ui-test/ACTUAL.filtered.TXT
+text-ui-test/EXPECTED.filtered.TXT
+
+# Autosave data
+/data/
+*.hprof
