@@ -1,1 +1,20 @@
-James Gosling
+invalid command
+|
+add n/Alice Lim l/Secondary 3 sub/Math
+add n/Bob Tan l/Primary 5 sub/Science
+list
+edit 1 l/Secondary 4
+remark 1 r/Needs help with algebra
+fee 1 f/50
+paid 1 ym/2026-04
+unpaid 1 ym/2026-04
+schedule 1 day/MONDAY start/15:00 end/17:00
+grade 1 m/Midterm g/85
+remove-grade 1 m/Midterm
+remove-remark 1
+find n/Bob
+archive 2
+list-archive
+unarchive 1
+delete 2
+bye

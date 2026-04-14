@@ -1,0 +1,50 @@
+@startuml
+
+participant ":TutorSwift" as Main
+participant "c:Command" as Command
+participant ":StudentList" as StudentList
+participant ":Storage" as Storage
+
+
+[-> Main : run()
+activate Main
+
+Main -> Command : execute(students, ui)
+activate Command
+
+Command -> StudentList : updateStates()
+activate StudentList
+StudentList --> Command
+deactivate StudentList
+
+Command --> Main
+deactivate Command
+
+opt c.isExit() is false
+    Main -> Storage : save(students)
+    activate Storage
+
+    Storage -> StudentList : getAllActive()
+    activate StudentList
+    StudentList --> Storage : activeStudents
+    deactivate StudentList
+
+    Storage -> StudentList : getAllArchived()
+    activate StudentList
+    StudentList --> Storage : archivedStudents
+    deactivate StudentList
+
+    loop for every student in both lists
+        Storage -> Storage : encodeToPipeFormat(s)
+    end
+
+    Storage -> Storage : writeToFile()
+    Storage --> Main
+    deactivate Storage
+end
+
+
+[<-- Main
+deactivate Main
+
+@enduml
