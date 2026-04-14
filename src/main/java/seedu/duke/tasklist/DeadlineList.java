@@ -1,0 +1,36 @@
+package seedu.duke.tasklist;
+
+import java.util.Comparator;
+
+import seedu.duke.task.Deadline;
+
+/**
+ * Manages a list of {@link Deadline} tasks.
+ * Provides specialized functionality for sorting deadlines by their due dates
+ * and retrieving the most distant deadline.
+ */
+public class DeadlineList extends TaskList<Deadline> {
+
+    public DeadlineList() {
+        super();
+    }
+
+    public String toString() {
+        String result = "";
+        for (int i = 0; i < tasks.size(); i++) {
+            result = result + (i + 1) + ". " + (tasks.get(i).toString()) + System.lineSeparator();
+        }
+        return result;
+    }
+
+    public void sortByDate() {
+        tasks.sort(Comparator.comparing(Deadline::getBy));
+    }
+
+    public Deadline getLatest() {
+        if (tasks.isEmpty()) {
+            return null;
+        }
+        return tasks.get(tasks.size() - 1);
+    }
+}
