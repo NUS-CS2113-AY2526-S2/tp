@@ -13,5 +13,15 @@ src/main/resources/docs/
 *.iml
 bin/
 
-/text-ui-test/ACTUAL.TXT
-text-ui-test/EXPECTED-UNIX.TXT
+/text-ui-Test/ACTUAL.TXT
+text-ui-Test/EXPECTED-UNIX.TXT
+/data
+
+# Storage data files
+/data/*.json
+storage.json
+*.json
+
+data/storage.json
+/data
+*.json

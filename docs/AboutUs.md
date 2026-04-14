@@ -1,9 +1,10 @@
 # About us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+Display |     Name     |              Github Profile               |                  Portfolio                   
+--------|:------------:|:-----------------------------------------:|:--------------------------------------------:
+![](team/huangyingrui.jpg) | Huang Yingrui|    [Github](https://github.com/cigaho)    | [Portfolio](team/cigaho.md) 
+![](team/eugenia.jpg) | Eugenia | [Github](https://github.com/infinitymehs) |    [Portfolio](team/infinitymehs.md)    
+![](team/yiqian.jpg) | Yi Qian |    [Github](https://github.com/yqzzy)     |       [Portfolio](team/yqzzy.md)        
+![](team/advait.jpeg) | Advait Bagri |   [Github](http://github.com/advait-B/)   |      [Portfolio](team/advait-b.md)
+![](team/siddharth.jpg) | Siddharth S Arumuganainar |   [Github](https://github.com/Sid3024)    |      [Portfolio](team/Sid3024.md)
+
