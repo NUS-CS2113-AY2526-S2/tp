@@ -5,6 +5,9 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
+sourceCompatibility = 17
+targetCompatibility = 17
+
 repositories {
     mavenCentral()
 }
@@ -29,12 +32,15 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.gitswole.GitSwole")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
-    archiveClassifier.set("")
+    manifest {
+        attributes(
+                'Main-Class': 'seedu.gitswole.GitSwole'
+        )
+    }
 }
 
 checkstyle {
@@ -43,4 +49,21 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+application {
+    applicationDefaultJvmArgs = ["-Dfile.encoding=UTF-8"]
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'seedu.gitswole.GitSwole'
+        )
+    }
 }
