@@ -1,0 +1,54 @@
+@startuml
+!define BGCOLOR white
+skinparam backgroundColor BGCOLOR
+skinparam objectAttributeIconSize 0
+
+title Object Diagram: SummaryCommand State After Processing 3 Expenses
+
+object "<u>:SummaryCommand</u>" as sc
+
+object "<u>categoryTotals : Map</u>" as ct {
+    "Food" = 13.50
+    "Transport" = 1.20
+}
+
+object "<u>categoryCounts : Map</u>" as cc {
+    "Food" = 2
+    "Transport" = 1
+}
+
+object "<u>categoryMax : Map</u>" as cm {
+    "Food" = 10.00
+    "Transport" = 1.20
+}
+
+object "<u>e1 : Expense</u>" as e1 {
+    description = "Coffee"
+    amount = 3.50
+    category = "Food"
+    date = 2026-03-22
+}
+
+object "<u>e2 : Expense</u>" as e2 {
+    description = "Lunch"
+    amount = 10.00
+    category = "Food"
+    date = 2026-03-22
+}
+
+object "<u>e3 : Expense</u>" as e3 {
+    description = "Bus"
+    amount = 1.20
+    category = "Transport"
+    date = 2026-03-22
+}
+
+sc -- ct : builds
+sc -- cc : builds
+sc -- cm : builds
+
+sc -- e1 : processes
+sc -- e2 : processes
+sc -- e3 : processes
+
+@enduml

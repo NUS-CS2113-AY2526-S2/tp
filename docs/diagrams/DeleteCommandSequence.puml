@@ -1,0 +1,75 @@
+@startuml
+!define BGCOLOR white
+skinparam backgroundColor BGCOLOR
+skinparam sequenceMessageAlign center
+
+actor User
+participant "<u>:SpendTrack</u>" as ST
+participant "<<class>>\nParser" as P
+participant "<u>:DeleteCommand</u>" as DC
+participant "<u>:ExpenseList</u>" as EL
+participant "<u>:Ui</u>" as UI
+
+User -> ST : "delete 2"
+activate ST
+
+ST -> P : parse("delete 2")
+activate P
+P -> P : parse index as integer
+note right of P
+  Throws SpendTrackException
+  if index is non-integer
+  or missing
+end note
+create "<u>:DeleteCommand</u>" as DC
+P -> DC : new DeleteCommand(2)
+activate DC
+DC --> P
+deactivate DC
+P --> ST : :DeleteCommand(2)
+deactivate P
+
+ST -> DC : execute(expenseList, ui)
+activate DC
+
+DC -> EL : size()
+activate EL
+EL --> DC : size
+deactivate EL
+
+alt index < 1 or index > size
+    DC -> DC : throw SpendTrackException\n("Index out of range...")
+else valid index
+    DC -> EL : getExpense(index - 1)
+    activate EL
+    EL --> DC : expense
+    deactivate EL
+    DC -> UI : confirmDelete(expense)
+    activate UI
+    UI --> DC
+    deactivate UI
+    note right of UI : prompts user and reads response
+    opt response != "yes"
+        DC -> UI : showMessage("Delete cancelled.")
+        activate UI
+        UI --> DC
+        deactivate UI
+    end
+    DC -> EL : deleteExpense(index - 1)
+    activate EL
+    EL --> DC : removedExpense
+    deactivate EL
+    DC -> UI : showDeleteSuccess(removedExpense)
+    activate UI
+    UI --> DC
+    deactivate UI
+end
+
+DC --> ST
+deactivate DC
+
+ST -> ST : command.mutatesData() == true
+ST -> ST : storage.save(expenseList)
+ST --> User : output
+deactivate ST
+@enduml
