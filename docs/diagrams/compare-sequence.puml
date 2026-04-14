@@ -1,0 +1,71 @@
+@startuml
+hide footbox
+skinparam Style strictuml
+skinparam SequenceMessageAlign center
+
+participant ":TradeLog" as TradeLog
+participant "<<class>>\nParser" as Parser
+participant "cc:CompareCommand" as CompareCommand
+participant "tl:TradeList" as TradeList
+participant "t:Trade" as Trade
+participant ":Ui" as Ui
+
+activate TradeLog
+
+TradeLog -> Parser : parseCommand("compare")
+activate Parser
+create CompareCommand
+Parser -> CompareCommand : new CompareCommand()
+activate CompareCommand
+CompareCommand --> Parser : cc
+deactivate CompareCommand
+Parser --> TradeLog : cc
+deactivate Parser
+
+TradeLog -> CompareCommand : execute(tradeList, ui, storage)
+activate CompareCommand
+
+CompareCommand -> TradeList : isEmpty()
+activate TradeList
+TradeList --> CompareCommand : isEmpty
+deactivate TradeList
+
+alt tradeList is empty
+    CompareCommand -> Ui : showSummaryEmpty()
+    activate Ui
+    Ui --> CompareCommand
+    deactivate Ui
+else tradeList is not empty
+    loop for each trade
+        CompareCommand -> TradeList : getTrade(i)
+        activate TradeList
+        TradeList --> CompareCommand : t
+        deactivate TradeList
+
+        CompareCommand -> Trade : getStrategy()
+        activate Trade
+        Trade --> CompareCommand : strategy
+        deactivate Trade
+
+        CompareCommand -> Trade : getRiskRewardRatio()
+        activate Trade
+        Trade --> CompareCommand : rr
+        deactivate Trade
+
+        note over CompareCommand
+            looks up or creates the
+            corresponding StrategyStats
+            entry and accumulates rr
+        end note
+    end
+
+    CompareCommand -> Ui : showStrategyComparison(strategyComparison)
+    activate Ui
+    Ui --> CompareCommand
+    deactivate Ui
+end
+
+CompareCommand --> TradeLog
+deactivate CompareCommand
+deactivate TradeLog
+@enduml
