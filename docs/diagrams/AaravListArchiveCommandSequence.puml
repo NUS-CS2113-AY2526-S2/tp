@@ -1,0 +1,39 @@
+@startuml
+actor User
+participant ":InternTrackr" as IT
+participant ":Parser" as P
+participant ":ListArchiveCommand" as LAC
+participant ":ApplicationList" as AL
+participant ":Ui" as UI
+
+User -> IT : run("list archive")
+IT -> P : parse(fullCommand)
+
+note right of P
+  Handled directly in Parser,
+  no dedicated parser class.
+end note
+
+P -> LAC : <<create>>
+P --> IT : command
+
+IT -> LAC : execute(...)
+
+loop first pass: count archived apps
+    LAC -> AL : getApplication(i)
+    AL --> LAC : app
+end
+
+alt no archived applications
+    LAC -> UI : showMessage("No archived applications found.")
+    UI --> User : empty message
+else archived applications exist
+    LAC -> UI : showMessage(header)
+    loop second pass: display each archived app
+        LAC -> AL : getApplication(i)
+        AL --> LAC : app
+        LAC -> UI : showMessage(app details)
+    end
+    UI --> User : archived applications list
+end
+@enduml
