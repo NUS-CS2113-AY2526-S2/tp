@@ -1,0 +1,73 @@
+@startuml AddCommandSequence
+skinparam style strictuml
+actor User
+
+participant ":App" as App
+participant ":Parser" as Parser
+participant ":AddCommand" as AddCommand
+participant ":StudentDatabase" as StudentDatabase
+participant ":Student" as Student
+participant ":Module" as Module
+participant ":Storage" as Storage
+participant ":Ui" as Ui
+
+User -> App : enter "add 1 CS2113/A"
+activate App
+App -> Parser : parse(input)
+activate Parser
+Parser -> Parser : parseAdd("1 CS2113/A")
+activate Parser
+deactivate Parser
+Parser -> Parser : validateModuleCode("CS2113")
+activate Parser
+deactivate Parser
+Parser -> Parser : validateGrade("A")
+activate Parser
+deactivate Parser
+Parser -> AddCommand ** : create(1, "CS2113", A, null)
+activate AddCommand
+AddCommand -->> Parser
+deactivate AddCommand
+Parser -->> App : addCommand
+deactivate Parser
+App -> AddCommand : execute(db, storage)
+activate AddCommand
+
+alt invalid index
+    AddCommand -->> App : commandResult("Invalid student index")
+else valid index
+    AddCommand -> StudentDatabase : getStudent(0)
+    activate StudentDatabase
+    StudentDatabase -->> AddCommand : student
+    deactivate StudentDatabase
+
+    alt credits provided
+        AddCommand -> Module ** : create("CS2113", A, credits)
+        activate Module
+        Module -->> AddCommand
+        deactivate Module
+    else default credits
+        AddCommand -> Module ** : create("CS2113", A)
+        activate Module
+        Module -->> AddCommand
+        deactivate Module
+    end
+
+    AddCommand -> Student : addModule(module)
+    activate Student
+    Student -->> AddCommand
+    deactivate Student
+    AddCommand -> Storage : saveStudentList(db)
+    activate Storage
+    Storage -->> AddCommand
+    deactivate Storage
+    AddCommand -->> App : commandResult
+end
+deactivate AddCommand
+
+App -> Ui : show(result.getMessage())
+activate Ui
+Ui -->> User : display confirmation
+deactivate Ui
+deactivate App
+@enduml

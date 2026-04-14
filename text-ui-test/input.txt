@@ -1,1 +1,34 @@
-James Gosling
+create n/John Doe p/91234567 e/john@nus.edu.sg a/123 Orchard Road #12-34 c/Computer Science
+create n/Jane Tan p/98765432 e/jane.tan@gmail.com a/456 Clementi Ave 3 #05-67 c/Business Analytics
+create n/Alan Lim p/92345678 e/alan_lim@yahoo.com a/789 Tampines St 21 #08-90 c/Information Systems
+create n/ Mary Ann p/ 9123 4567 e/ MARY@EMAIL.COM a/ 10 Downing St c/ Data Science
+y
+create n/Bob-Lee p/92345679 e/bob.lee+test@mail.com a/Blk 123, Bedok North Rd #01-01 c/Engineering
+help
+list
+add 1 CS2113/A
+add 1 MA1511/B+/2
+add 2 ACC1701/A-
+add 3 IS1103/B
+add 4 CS1231/A/4
+add 5 EG1311/C/1
+add 5 EG1311/B/1
+add 1 EG1311/C/13
+add 1 EG1312/B/C
+status 1
+status 2
+find John
+find 9123
+search c/Computer Science
+search m/CS2113
+edit 1 n/Johnathan Doe p/8123 4567 e/JOHNATHAN@NUS.EDU.SG a/321 Orchard Road #10-01 c/Data Science
+edit 2 n/Jane T p/97654321 e/janet@gmail.com a/654 Clementi Ave 5 #02-22 c/Economics
+edit 3 n/Alan Lim p/92345678 e/alan@yahoo.com a/789 Tampines St 21 #08-90 c/Information Systems
+remove 1 CS2113
+remove 2 ACC1701
+list
+delete 3
+list
+sort name
+list
+exit
