@@ -1,0 +1,49 @@
+@startuml
+actor User
+participant ":Bitbites" as Bitbites
+participant ":Parser" as Parser
+participant ":SummaryRangeCommand" as SummaryRangeCommand
+participant ":FoodList" as FoodList
+participant ":UserInterface" as UI
+
+User -> Bitbites : input "summary from/27-03-2026 to/01-04-2026"
+activate Bitbites
+
+Bitbites -> Parser : parse("summary from/27-03-2026 to/01-04-2026")
+activate Parser
+Parser --> Bitbites : SummaryRangeCommand
+deactivate Parser
+
+Bitbites -> SummaryRangeCommand : execute(context)
+activate SummaryRangeCommand
+
+alt [* missing from/ or to/]
+  SummaryRangeCommand --> Bitbites : throws BitbitesException
+else [* empty fromDate or toDate]
+  SummaryRangeCommand --> Bitbites : throws BitbitesException
+else [* invalid date format or impossible date]
+  SummaryRangeCommand --> Bitbites : throws BitbitesException
+else [* from isAfter to]
+  SummaryRangeCommand --> Bitbites : throws BitbitesException
+else [* valid range]
+  SummaryRangeCommand -> FoodList : getSummariesInRange(fromDate, toDate)
+  activate FoodList
+  FoodList --> SummaryRangeCommand : List<NutritionSummary>
+  deactivate FoodList
+
+  alt [* summaries empty]
+    SummaryRangeCommand -> SummaryRangeCommand : print "No food items found"
+  else
+    SummaryRangeCommand -> UI : showSummaryRange(summaries, fromDate, toDate)
+    activate UI
+    UI --> SummaryRangeCommand
+    deactivate UI
+  end
+end
+
+SummaryRangeCommand --> Bitbites : false
+deactivate SummaryRangeCommand
+
+Bitbites --> User
+deactivate Bitbites
+@enduml

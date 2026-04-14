@@ -1,0 +1,58 @@
+@startuml
+actor User
+participant ":Bitbites" as Bitbites
+participant ":FoodStorage" as FoodStorage
+participant ":PresetStorage" as PresetStorage
+participant ":FoodList" as FoodList
+participant "fw:FileWriter" as FileWriter
+
+User -> Bitbites : command executed
+activate Bitbites
+
+Bitbites -> FoodStorage : save(foods)
+activate FoodStorage
+
+FoodStorage -> FoodStorage : ensureDirectoryExists()
+activate FoodStorage
+deactivate FoodStorage
+
+create FileWriter
+FoodStorage -> FileWriter : new FileWriter(filePath)
+activate FileWriter
+FileWriter --> FoodStorage : fw
+deactivate FileWriter
+
+FoodStorage -> FoodList : size()
+activate FoodList
+FoodList --> FoodStorage : size
+deactivate FoodList
+
+loop [* i < size]
+  FoodStorage -> FoodList : getFood(i)
+  activate FoodList
+  FoodList --> FoodStorage : food
+  deactivate FoodList
+
+  FoodStorage -> FileWriter : write(line)
+  activate FileWriter
+  FileWriter --> FoodStorage
+  deactivate FileWriter
+end
+
+FoodStorage -> FileWriter : close()
+activate FileWriter
+destroy FileWriter
+deactivate FileWriter
+
+FoodStorage --> Bitbites
+deactivate FoodStorage
+
+note over PresetStorage : Execution flow is identical\nto foodStorage.save(foods)
+Bitbites -> PresetStorage : save(presets)
+activate PresetStorage
+PresetStorage --> Bitbites
+deactivate PresetStorage
+
+Bitbites --> User
+deactivate Bitbites
+@enduml
