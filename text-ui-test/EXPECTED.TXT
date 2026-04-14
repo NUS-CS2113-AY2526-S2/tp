@@ -1,9 +1,73 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
+Welcome to
+  ____ _               __  __       _
+ / ___| | __ _ ___ ___|  \/  | __ _| |_ ___
+| |   | |/ _` / __/ __| |\/| |/ _` | __/ _ \
+| |___| | (_| \__ \__ \ |  | | (_| | ||  __/
+ \____|_|\__,_|___/___/_|  |_|\__,_|\__\___|
 
-What is your name?
-Hello James Gosling
+I'm your CEG course planning assistant!
+Type 'help' to see available commands.
+______________________________
+ClassMate > Available commands:
+- help:
+    Viewing exhaustive list of ClassMate commands
+- bye:
+    Exit the application
+- viewGradReqs:
+    Print CEG graduation requirements
+- viewPrereqs MODULE_CODE:
+    View the prerequisite tree of a specific module
+- viewModuleInfo MODULE_CODE:
+    Show details for a specific module
+- queryModuleAvailability MODULE_CODE SEM<1/2>:
+    Check if a module MODULE_CODE is available in a certain semester SEM<1/2>
+- viewSpecialisations:
+    View list of all CEG specialisations
+- viewSpecialisationInfo SPECIALISATION_INDEX:
+    View specific requirements for a specialisation.
+    See viewSpecialisations for index.
+- checkPrereqStatus MODULE_CODE:
+    Check prereq completion status
+
+--- Profile & Progress Tracking ---
+- markDone MODULE_CODE:
+    Mark a specific module as completed
+- viewDone:
+    View a list of all your completed modules
+- setSpecialisation NAME:
+    Add an academic specialisation to your profile (You can select up to 2)
+- removeSpecialisation NAME:
+    Remove a specialisation from your profile
+- checkProfile:
+    View your comprehensive academic profile,
+    including remaining major core and specialisation progress
+______________________________
+ClassMate > ______________________________
+    (!) ERROR: Unknown command. Enter 'help' for available commands.
+______________________________
+ClassMate > ______________________________
+Here is a list of modules required to fulfill CEG Major:
+
+MA1511 Engineering Calculus
+MA1512 Differential Equations for Engineering
+MA1508E Linear Algebra for Engineering
+CS1010 Programming Methodology
+EG2401A Engineering Professionalism
+CG1111A Engineering Principles and Practice I
+CG2111A Engineering Principles and Practice II
+CS1231 Discrete Structures
+CG2023 Signals & Systems
+CG2027 Transistor-level Digital Circuit
+CG2028 Computer Organization
+EE2026 Digital Design
+CS2040C Data Structures and Algorithms
+CS2113 Software Engineering & Object-Oriented Programming
+CS2107 Introduction to Information Security
+CG2271 Real-time Operating System
+CG3201 Machine Learning and Deep Learning
+EE2211 Introduction to Machine Learning
+CG3207 Computer Architecture
+EE4204 Computer Networks
+______________________________
+ClassMate > Goodbye! Happy course planning!
+______________________________
