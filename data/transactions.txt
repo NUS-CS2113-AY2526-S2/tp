@@ -1,0 +1,10 @@
+Coke Can | 50 | 2026-04-10 09:00
+Sprite Bottle | 30 | 2026-04-10 09:05
+Coke Can | -5 | 2026-04-11 14:30
+Instant Noodles | 15 | 2026-04-12 10:15
+Tissue Box | 24 | 2026-04-12 10:20
+Tissue Box | -2 | 2026-04-12 11:00
+Potato Chips | 22 | 2026-04-13 08:45
+Chocolate Bar | 100 | 2026-04-13 09:10
+Chocolate Bar | -10 | 2026-04-14 12:00
+Loaf of Bread | 10 | 2026-04-14 13:00

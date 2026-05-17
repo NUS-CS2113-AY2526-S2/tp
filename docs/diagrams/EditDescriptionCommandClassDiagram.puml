@@ -1,0 +1,47 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+interface Command <<interface>> {
+    + execute(ItemList items, CategoryList categories, Ui ui): void
+}
+
+class EditDescriptionCommand {
+    - input: String
+    + EditDescriptionCommand(input: String)
+    + execute(ItemList items, CategoryList categories, Ui ui): void
+}
+
+interface Validator <<interface>> {
+    + validate(ItemList items, CategoryList categories): void
+}
+
+class EditDescriptionCommandValidator {
+    - input: String
+    + EditDescriptionCommandValidator(input: String)
+    + validate(ItemList items, CategoryList categories): void
+}
+
+class ItemList {
+    + getItem(index: int): Item
+    + size(): int
+}
+
+class Item {
+    + setDescription(description: String): void
+}
+
+class Ui {
+    + showMessage(message: String): void
+}
+
+Command <|.. EditDescriptionCommand
+Validator <|.. EditDescriptionCommandValidator
+EditDescriptionCommand ..> EditDescriptionCommandValidator : creates/validates >
+EditDescriptionCommand ..> ItemList : reads >
+EditDescriptionCommand ..> Item : modifies >
+EditDescriptionCommand ..> Ui : <<uses>>
+
+@enduml

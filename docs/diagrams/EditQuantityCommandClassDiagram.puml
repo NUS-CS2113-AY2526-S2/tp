@@ -1,0 +1,47 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+interface Command <<interface>> {
+    + execute(ItemList items, CategoryList categories, Ui ui): void
+}
+
+class EditQuantityCommand {
+    - input: String
+    + EditQuantityCommand(input: String)
+    + execute(ItemList items, CategoryList categories, Ui ui): void
+}
+
+interface Validator <<interface>> {
+    + validate(ItemList items, CategoryList categories): void
+}
+
+class EditQuantityCommandValidator {
+    - input: String
+    + EditQuantityCommandValidator(input: String)
+    + validate(ItemList items, CategoryList categories): void
+}
+
+class ItemList {
+    + getItem(index: int): Item
+    + size(): int
+}
+
+class Item {
+    + setQuantity(quantity: int): void
+}
+
+class Ui {
+    + showMessage(message: String): void
+}
+
+Command <|.. EditQuantityCommand
+Validator <|.. EditQuantityCommandValidator
+EditQuantityCommand ..> EditQuantityCommandValidator : create/validates >
+EditQuantityCommand ..> ItemList : reads >
+EditQuantityCommand ..> Item : modifies >
+EditQuantityCommand ..> Ui : <<uses>>
+
+@enduml

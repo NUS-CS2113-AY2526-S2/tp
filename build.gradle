@@ -10,12 +10,14 @@ repositories {
 }
 
 dependencies {
+    implementation 'org.jline:jline:3.25.1'
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.0'
     testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.0'
 }
 
 test {
     useJUnitPlatform()
+    jvmArgs '-ea'
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,11 +31,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.inventorybro.InventoryBro")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("inventory-bro")
     archiveClassifier.set("")
 }
 
@@ -43,4 +45,5 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
 }
