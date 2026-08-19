@@ -3,6 +3,7 @@ plugins {
     id 'application'
     id 'checkstyle'
     id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'jacoco'
 }
 
 repositories {
@@ -28,12 +29,19 @@ test {
     }
 }
 
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.finbro.Finbro")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("Finbro")
     archiveClassifier.set("")
 }
 
@@ -43,4 +51,5 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
 }

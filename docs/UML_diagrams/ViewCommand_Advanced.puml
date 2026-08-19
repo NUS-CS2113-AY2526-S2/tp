@@ -1,0 +1,104 @@
+@startuml ViewCommand_Advanced
+'https://plantuml.com/sequence-diagram
+actor User
+
+participant ":Ui"
+participant ":Finbro"
+participant ":Parser"
+participant "c:ViewCommand"
+participant ":ExpenseList"
+participant ":SortService"
+participant ":FilterService"
+
+activate ":Finbro"
+":Finbro" -> ":Ui" : readCommand()
+activate ":Ui"
+User --> ":Ui" : type "view all -sort <type>"
+":Ui" --> ":Finbro" : input
+deactivate ":Ui"
+
+
+
+":Finbro" -> ":Parser" : parse(input)
+activate ":Parser"
+
+create "c:ViewCommand"
+":Parser" -> "c:ViewCommand" : new ViewCommand(argument)
+activate "c:ViewCommand"
+return c
+return c
+
+":Finbro" -> "c:ViewCommand" : execute(expenses, ui, storage)
+activate "c:ViewCommand"
+
+alt invalid sort type
+	"c:ViewCommand" -> ":Finbro" : throw FinbroException
+	":Finbro" -> ":Ui" : showError(...)
+	activate ":Ui"
+	":Ui" -> User : error message
+	return
+	deactivate ":Ui"
+
+else view all
+	note right of "c:ViewCommand"
+	  Supported: view all [-sort <year|month|category|amount>]
+	  -filter is not supported for view all
+	end note
+
+	opt with -sort
+		"c:ViewCommand" -> ":SortService" : sortExpenses(expenses.getAll(), sortType)
+		activate ":SortService"
+		return sortedExpenses
+	end
+
+	"c:ViewCommand" -> ":Ui" : showAllExpenses(sortedExpenses / expenses.getAll())
+	activate ":Ui"
+	":Ui" -> User : display expenses
+	return
+	deactivate ":Ui"
+
+else view <category>
+	note right of "c:ViewCommand"
+	  Supported: view <category> [-filter <month>] [-sort <year|month|amount>]
+	  -filter month matching is case-insensitive
+	  -sort category is not supported for category views
+	end note
+
+	"c:ViewCommand" -> ":ExpenseList" : getCategoryExpenses(category)
+	activate ":ExpenseList"
+	return categoryExpenses
+
+	alt category not found
+		"c:ViewCommand" -> ":Finbro" : throw FinbroException
+		":Finbro" -> ":Ui" : showError(...)
+		activate ":Ui"
+		":Ui" -> User : error message
+		return
+		deactivate ":Ui"
+
+	else category found
+		opt with -filter
+			"c:ViewCommand" -> ":FilterService" : filterExpensesByMonth(categoryExpenses, month)
+			activate ":FilterService"
+			return filteredExpenses
+		end
+
+		opt with -sort
+			"c:ViewCommand" -> ":SortService" : sortExpenses(displayedExpenses, sortType)
+			activate ":SortService"
+			return sortedExpenses
+		end
+
+		"c:ViewCommand" -> ":Ui" : showAllExpenses(displayedExpenses)
+		deactivate "c:ViewCommand"
+		activate ":Ui"
+		":Ui" -> User : display expenses
+		deactivate ":Ui"
+	end
+end
+
+deactivate "c:ViewCommand"
+deactivate ":Finbro"
+deactivate ":Ui"
+
+@enduml

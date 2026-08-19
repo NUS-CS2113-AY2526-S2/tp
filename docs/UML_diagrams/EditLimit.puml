@@ -1,0 +1,149 @@
+@startuml
+hide footbox
+
+actor User
+
+participant ":Finbro" as Finbro
+participant ":Ui" as Ui
+participant ":Parser" as Parser
+participant "c:EditLimitCommand" as EditLimitCommand
+participant ":Limit" as Limit
+participant "SetLimitCommand" as SetLimitCommand
+participant "storage:Storage" as Storage
+
+activate Finbro
+
+Finbro -> Ui : readCommand()
+activate Ui
+User --> Ui : type "edit limit"
+Ui --> Finbro : input
+deactivate Ui
+
+Finbro -> Parser : parse(input)
+activate Parser
+create EditLimitCommand
+Parser -> EditLimitCommand : new EditLimitCommand()
+activate EditLimitCommand
+EditLimitCommand --> Parser : c
+deactivate EditLimitCommand
+Parser --> Finbro : c
+deactivate Parser
+
+Finbro -> EditLimitCommand : execute(expenses, ui, storage)
+activate EditLimitCommand
+
+EditLimitCommand -> Limit : getLimit()
+activate Limit
+Limit --> EditLimitCommand : currentLimit
+deactivate Limit
+
+EditLimitCommand -> Ui : showLimitEditMenu(currentLimit)
+activate Ui
+Ui --> EditLimitCommand
+deactivate Ui
+
+EditLimitCommand -> Ui : readCommand()
+activate Ui
+User --> Ui : choice
+Ui --> EditLimitCommand : choice
+deactivate Ui
+
+alt choice == "1" [increase]
+    EditLimitCommand -> Ui : showEnterAmountPrompt("increase")
+    activate Ui
+    Ui --> EditLimitCommand
+    deactivate Ui
+
+    EditLimitCommand -> Ui : readCommand()
+    activate Ui
+    User --> Ui : amountInput
+    Ui --> EditLimitCommand : amountInput
+    deactivate Ui
+
+    EditLimitCommand -> EditLimitCommand++ : parsePositiveAmount(amountInput)
+    note right of EditLimitCommand
+      newLimit = currentLimit + amount
+    end note
+    return newLimit
+
+else choice == "2" [decrease]
+    EditLimitCommand -> Ui : showEnterAmountPrompt("decrease")
+    activate Ui
+    Ui --> EditLimitCommand
+    deactivate Ui
+
+    EditLimitCommand -> Ui : readCommand()
+    activate Ui
+    User --> Ui : amountInput
+    Ui --> EditLimitCommand : amountInput
+    deactivate Ui
+
+    EditLimitCommand -> EditLimitCommand++ : parsePositiveAmount(amountInput)
+    note right of EditLimitCommand
+      newLimit = currentLimit - amount
+    end note
+    return newLimit
+
+else choice == "3" [replace]
+    EditLimitCommand -> Ui : showEnterAmountPrompt("replace")
+    activate Ui
+    Ui --> EditLimitCommand
+    deactivate Ui
+
+    EditLimitCommand -> Ui : readCommand()
+    activate Ui
+    User --> Ui : amountInput
+    Ui --> EditLimitCommand : amountInput
+    deactivate Ui
+
+    EditLimitCommand -> EditLimitCommand++ : parsePositiveAmount(amountInput)
+    note right of EditLimitCommand
+      newLimit = amount
+    end note
+    return newLimit
+end
+
+EditLimitCommand -> SetLimitCommand : confirmLimitChange(ui, newLimit)
+activate SetLimitCommand
+
+SetLimitCommand -> Ui : showChangeLimitWarning(newLimit)
+activate Ui
+Ui --> SetLimitCommand
+deactivate Ui
+
+SetLimitCommand -> Ui : readCommand()
+activate Ui
+User --> Ui : yes / no
+Ui --> SetLimitCommand : confirmation
+deactivate Ui
+
+alt confirmation is "yes" or "y"
+    SetLimitCommand -> Limit : setLimit(newLimit)
+    activate Limit
+    Limit --> SetLimitCommand
+    deactivate Limit
+else confirmation is not yes
+    SetLimitCommand -> Ui : showCancelChangeLimitMessage()
+    activate Ui
+    Ui --> SetLimitCommand
+    deactivate Ui
+end
+
+SetLimitCommand --> EditLimitCommand
+deactivate SetLimitCommand
+
+EditLimitCommand -> Ui : showLimit()
+activate Ui
+Ui --> EditLimitCommand
+deactivate Ui
+
+EditLimitCommand --> Finbro
+deactivate EditLimitCommand
+
+Finbro -> Storage : save(expenses.getAll())
+activate Storage
+Storage --> Finbro
+deactivate Storage
+
+deactivate Finbro
+@enduml
