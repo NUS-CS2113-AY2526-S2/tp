@@ -1,0 +1,58 @@
+@startuml
+actor User
+participant ":Parser" as Parser
+participant ":Executor" as Exec
+participant ":RejectOfferCommand" as Cmd
+participant ":InternshipList" as List
+participant ":Internship" as Intern
+
+User -> Parser : "reject 1"
+activate Parser
+Parser --> Exec : parsed command
+deactivate Parser
+
+Exec -> Exec : get command "reject"
+Exec -> Cmd : execute()
+activate Cmd
+
+Cmd -> Parser : getParamsOf("reject")
+activate Parser
+Parser --> Cmd : params
+deactivate Parser
+
+note right of Cmd : retrieves ["1"]
+
+alt missing index or not a number
+    Cmd -> User : throw GoldenCompassException
+else index format valid
+    Cmd -> List : getSize()
+    activate List
+    List --> Cmd : size
+    deactivate List
+
+    alt index out of range
+        Cmd -> User : throw GoldenCompassException
+    else index valid
+        Cmd -> List : get(index - 1)
+        activate List
+        List --> Cmd : Internship
+        deactivate List
+
+        Cmd -> Intern : markAsRejected()
+        activate Intern
+
+        ' 🛠️ CHANGED: Added the FSM validation logic here
+        alt invalid state (already rejected)
+            Intern --> Cmd : throw IllegalStateException
+            Cmd -> User : throw GoldenCompassException
+        else valid state
+            Intern --> Cmd : returns successfully
+            deactivate Intern
+
+            Cmd -> Cmd : ui.print("Rejection builds character! Marked...")
+        end
+    end
+end
+
+deactivate Cmd
+@enduml

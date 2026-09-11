@@ -1,0 +1,88 @@
+@startuml
+actor User
+participant ":Ui" as Ui
+participant ":GoldenCompass" as GC
+participant ":Parser" as Parser
+participant ":Executor" as Executor
+participant ":AddInterviewCommand" as AIC
+participant ":InternshipList" as IL
+participant ":Internship" as Intern
+participant ":InterviewList" as IVL
+
+User -> Ui : "add-interview 2 /d 2025-06-15 10:00"
+activate Ui
+Ui --> GC : returns input
+deactivate Ui
+
+GC -> Parser : parse("add-interview 2 /d 2025-06-15 10:00")
+activate Parser
+Parser --> GC
+deactivate Parser
+
+GC -> Executor : execute()
+activate Executor
+Executor -> AIC : execute()
+activate AIC
+
+AIC -> AIC : getParamsOf(parser.getCommand())
+note right of AIC : retrieves ["2"]
+
+AIC -> AIC : getParamsOf("/d")
+note right of AIC : retrieves ["2025-06-15 10:00"]
+
+alt missing index or date
+    AIC -> User : error message
+else params present
+    AIC -> AIC : parseInt("2")
+    AIC -> IL : getSize()
+    activate IL
+    IL --> AIC : size
+    deactivate IL
+
+    alt index out of range
+        AIC -> User : "Index is out of range."
+    else index valid
+        AIC -> AIC : validate shape (regex) and strict-parse to LocalDateTime
+
+        alt invalid format or calendar date
+            AIC -> User : "Invalid date format..." or "... is not a valid date."
+        else date parses
+            alt date is in the past
+                AIC -> User : "Interview date ... is in the past."
+            else date valid
+                AIC -> IL : getInternships().get(index - 1)
+            activate IL
+            IL --> AIC : Internship
+            deactivate IL
+
+            AIC -> Intern : getInterview()
+            activate Intern
+            Intern --> AIC : interview or null
+            deactivate Intern
+
+            alt interview already exists
+                AIC -> User : "... already has an interview scheduled."
+            else no existing interview
+                create "iv:Interview" as IV
+                AIC -> IV : new Interview(internship, date)
+
+                AIC -> Intern : setInterview(iv)
+                activate Intern
+                Intern --> AIC
+                deactivate Intern
+
+                AIC -> IVL : add(iv)
+                activate IVL
+                IVL --> AIC
+                deactivate IVL
+
+                AIC -> AIC : ui.print("Got it! I've added an interview...")
+            end
+        end
+    end
+    end
+end
+
+deactivate AIC
+deactivate Executor
+@enduml

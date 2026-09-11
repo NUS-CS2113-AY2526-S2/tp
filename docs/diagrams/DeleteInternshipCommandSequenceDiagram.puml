@@ -1,0 +1,60 @@
+@startuml
+actor User
+participant ":Parser" as Parser
+participant ":Executor" as Exec
+participant ":DeleteInternshipCommand" as Cmd
+participant ":InternshipList" as List
+participant ":InterviewList" as IVL
+participant ":Internship" as Intern
+
+User -> Parser : "delete 2"
+activate Parser
+Parser --> Exec : parsed command
+deactivate Parser
+
+Exec -> Exec : get command "delete"
+Exec -> Cmd : execute()
+activate Cmd
+
+Cmd -> Cmd : getParamsOf("delete")
+note right of Cmd : retrieves ["2"]
+
+alt no index or invalid
+    Cmd -> User : "Please provide the index..."
+else index valid
+    Cmd -> List : getSize()
+    activate List
+    List --> Cmd : size
+    deactivate List
+
+    alt index out of range
+        Cmd -> User : "Invalid index!"
+    else index valid
+        Cmd -> List : get(index - 1)
+        activate List
+        List --> Cmd : Internship
+        deactivate List
+
+        Cmd -> Intern : getInterview()
+        activate Intern
+        Intern --> Cmd : interview or null
+        deactivate Intern
+
+        alt interview exists
+            Cmd -> IVL : deleteByInternship(internship)
+            activate IVL
+            IVL --> Cmd
+            deactivate IVL
+        end
+
+        Cmd -> List : delete(index - 1)
+        activate List
+        List --> Cmd
+        deactivate List
+
+        Cmd -> Cmd : ui.print("✓ Deleted internship: ...")
+    end
+end
+
+deactivate Cmd
+@enduml
