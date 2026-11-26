@@ -1,1 +1,11 @@
-James Gosling
+register
+testuser
+secret1
+secret1
+create w/alice
+create w/bob
+send w/bob to/alice amt/5
+send w/alice to/bob amt/1
+send w/nonexistent to/alice amt/1
+send invalid
+exit

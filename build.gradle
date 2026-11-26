@@ -10,12 +10,15 @@ repositories {
 }
 
 dependencies {
+    implementation group: 'org.jline', name: 'jline', version: '3.26.3'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.0'
     testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.0'
 }
 
 test {
     useJUnitPlatform()
+    enableAssertions = true
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,11 +32,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.crypto1010.Crypto1010")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("crypto1010")
     archiveClassifier.set("")
 }
 
@@ -43,4 +46,11 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
+}
+
+manifest {
+    attributes(
+            'Main-Class': 'seedu.crypto1010.Crypto1010'
+    )
 }

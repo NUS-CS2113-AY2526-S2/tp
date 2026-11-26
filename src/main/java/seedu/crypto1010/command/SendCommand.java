@@ -1,0 +1,368 @@
+package seedu.crypto1010.command;
+
+import seedu.crypto1010.exceptions.Crypto1010Exception;
+import seedu.crypto1010.model.Blockchain;
+import seedu.crypto1010.model.WalletManager;
+import seedu.crypto1010.service.TransactionRecordingService;
+import seedu.crypto1010.service.TransferRequest;
+import seedu.crypto1010.ui.CliVisuals;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Scanner;
+import java.util.function.Consumer;
+import java.util.regex.Pattern;
+
+/**
+ * Sends funds from a wallet to a recipient address and records the transfer locally.
+ */
+public class SendCommand extends Command {
+    private static final Pattern ETH_ADDRESS_PATTERN = Pattern.compile("^0x[a-fA-F0-9]{40}$");
+    private static final Pattern BTC_ADDRESS_PATTERN =
+            Pattern.compile("^[13][A-HJ-NP-Za-km-z1-9]{25,34}$");
+
+    private static final String DEFAULT_SPEED = "standard";
+    private static final String MANUAL_SPEED_LABEL = "manual";
+    private static final String WALLET_PREFIX = "w/";
+    private static final String RECIPIENT_PREFIX = "to/";
+    private static final String AMOUNT_PREFIX = "amt/";
+    private static final String SPEED_PREFIX = "speed/";
+    private static final String FEE_PREFIX = "fee/";
+    private static final String NOTE_PREFIX = "note/";
+    private static final BigDecimal SLOW_FEE = new BigDecimal("0.0005");
+    private static final BigDecimal STANDARD_FEE = new BigDecimal("0.0010");
+    private static final BigDecimal FAST_FEE = new BigDecimal("0.0020");
+
+    private static final String HELP_DESCRIPTION = """
+            Format: send w/WALLET_NAME to/RECIPIENT_ADDRESS amt/AMOUNT [speed/SPEED] [fee/FEE] [note/MEMO]
+            Examples: send w/alice to/0x8b3...e21 amt/0.05
+                      send w/main to/1BoatSLRHtKNngkdXEeobR76b53LETtpyT amt/0.001 speed/slow fee/0.00001 note/rent
+
+            SPEED FEE and MEMO are optional arguments
+            Supported SPEED values: speed/slow, speed/standard, speed/fast
+            If fee/FEE is provided, it overrides any speed/SPEED
+            If neither speed/ nor fee/ is provided, speed/standard is used by default
+            note/MEMO must be the last argument if provided
+            Sends cryptocurrency from one wallet to another address
+            """;
+    private static final String INVALID_FORMAT_ERROR = "Error: Invalid send format. Use: send w/WALLET_NAME"
+        + " to/RECIPIENT_ADDRESS amt/AMOUNT [speed/SPEED] [fee/FEE] [note/MEMO]";
+    private static final String SEND_FORMAT = "Use: send w/WALLET_NAME"
+            + " to/RECIPIENT_ADDRESS amt/AMOUNT [speed/SPEED] [fee/FEE] [note/MEMO]";
+    private static final String AMOUNT_INVALID_ERROR = "Error: Amount must be a positive number.";
+    private static final String FEE_INVALID_ERROR = "Error: Fee must be a non-negative number.";
+    private static final String SPEED_INVALID_ERROR = "Error: Unsupported speed. Use speed/slow, speed/standard,"
+            + " or speed/fast.";
+    private static final String INVALID_ADDRESS_ERROR = "Error: Invalid recipient address.";
+    private static final String WALLET_NOT_FOUND_ERROR = "Error: Wallet not found.";
+
+    private final String arguments;
+    private final WalletManager walletManager;
+    private final TransactionRecordingService transactionRecordingService;
+
+    public SendCommand(String arguments, WalletManager walletManager) {
+        super(HELP_DESCRIPTION);
+        this.arguments = arguments;
+        this.walletManager = Objects.requireNonNull(walletManager);
+        this.transactionRecordingService = new TransactionRecordingService(this.walletManager);
+    }
+
+    @Override
+    public void execute(Blockchain blockchain, Scanner in) throws Crypto1010Exception {
+        ParsedArgs parsed = parseRequiredArguments(arguments);
+        validateSenderWallet(parsed.walletName);
+        validateRecipientAddress(parsed.recipientAddress);
+
+        TransferRequest transferRequest = createTransferRequest(parsed);
+        transactionRecordingService.recordTransfer(transferRequest, blockchain);
+
+        printTransferSummary(transferRequest);
+    }
+
+    /**
+     * Enforces that all mandatory arguments were present and parsed successfully.
+     */
+    private ParsedArgs parseRequiredArguments(String args) throws Crypto1010Exception {
+        ParsedArgs parsed = parseArguments(args);
+        if (parsed == null) {
+            throw new Crypto1010Exception(INVALID_FORMAT_ERROR);
+        }
+        return parsed;
+    }
+
+    private void validateSenderWallet(String walletName) throws Crypto1010Exception {
+        if (!walletManager.hasWallet(walletName)) {
+            throw new Crypto1010Exception(WALLET_NOT_FOUND_ERROR);
+        }
+        // Enforce keygen: wallet must have an address
+        var walletOpt = walletManager.findWallet(walletName);
+        if (walletOpt.isPresent()) {
+            try {
+                walletOpt.get().getAddress();
+            } catch (Crypto1010Exception e) {
+                throw new Crypto1010Exception("Error: Must run keygen for this wallet before sending.");
+            }
+        }
+    }
+
+    private void validateRecipientAddress(String recipientAddress) throws Crypto1010Exception {
+        if (!isValidAddress(recipientAddress)) {
+            throw new Crypto1010Exception(INVALID_ADDRESS_ERROR + " " + SEND_FORMAT);
+        }
+    }
+
+    private TransferRequest createTransferRequest(ParsedArgs parsed) throws Crypto1010Exception {
+        BigDecimal amount = parsePositiveAmount(parsed.amount);
+        boolean hasManualFee = parsed.fee != null;
+        // A manual fee bypasses speed validation because the reported speed becomes informational only.
+        String speed = hasManualFee ? DEFAULT_SPEED : resolveSpeed(parsed.speed);
+        BigDecimal fee = resolveValidatedFee(parsed.fee, speed);
+        String speedLabel = hasManualFee ? MANUAL_SPEED_LABEL : speed;
+
+        return new TransferRequest(
+                parsed.walletName,
+                parsed.recipientAddress,
+                amount,
+                speedLabel,
+                fee,
+                parsed.note);
+    }
+
+    private BigDecimal parsePositiveAmount(String amountArgument) throws Crypto1010Exception {
+        return CommandParserUtil.parsePositiveDecimal(amountArgument, AMOUNT_INVALID_ERROR, SEND_FORMAT);
+    }
+
+    private String resolveSpeed(String speedArgument) throws Crypto1010Exception {
+        String speed = speedArgument == null ? DEFAULT_SPEED : speedArgument.toLowerCase();
+        if (!isSupportedSpeed(speed)) {
+            throw new Crypto1010Exception(SPEED_INVALID_ERROR + " " + SEND_FORMAT);
+        }
+        return speed;
+    }
+
+    private BigDecimal resolveValidatedFee(String feeArgument, String speed) throws Crypto1010Exception {
+        BigDecimal fee = resolveFee(feeArgument, speed);
+        if (fee == null) {
+            throw new Crypto1010Exception(FEE_INVALID_ERROR + " " + SEND_FORMAT);
+        }
+        return fee;
+    }
+
+    private void printTransferSummary(TransferRequest transferRequest) {
+        List<List<String>> rows = new ArrayList<>();
+        rows.add(List.of("Wallet", transferRequest.getSenderWalletName()));
+        rows.add(List.of("To", transferRequest.getRecipientAddress()));
+        rows.add(List.of("Amount", transferRequest.getAmount().toPlainString()));
+        rows.add(List.of("Speed", transferRequest.getSpeedLabel()));
+        rows.add(List.of("Fee", transferRequest.getFee().toPlainString()));
+        if (transferRequest.getNote() != null) {
+            rows.add(List.of("Note", transferRequest.getNote()));
+        }
+        CliVisuals.printKeyValuePanel("Transaction Sent Successfully", rows);
+    }
+
+    private ParsedArgs parseArguments(String args) {
+        if (args == null || args.isBlank()) {
+            return null;
+        }
+
+        // Tokenization keeps prefix-style arguments simple while still allowing a free-form trailing note.
+        String[] tokens = args.trim().split("\\s+");
+        ParsedArgs parsed = new ParsedArgs();
+
+        for (int i = 0; i < tokens.length; i++) {
+            String token = tokens[i];
+            if (token.isBlank()) {
+                continue;
+            }
+
+            if (token.startsWith(NOTE_PREFIX)) {
+                if (parsed.note != null) {
+                    return null;
+                }
+                // `note/` consumes the rest of the command so memo text can contain spaces and prefix-like fragments.
+                parsed.note = extractNoteValue(tokens, i);
+                if (parsed.note == null) {
+                    return null;
+                }
+                break;
+            }
+
+            TokenParseResult result = parseSingleValueToken(
+                    token,
+                    parsed,
+                    WALLET_PREFIX,
+                    parsed.walletName,
+                    value -> parsed.walletName = value);
+            if (result == TokenParseResult.PARSED) {
+                continue;
+            }
+            if (result == TokenParseResult.INVALID) {
+                return null;
+            }
+
+            result = parseSingleValueToken(
+                    token,
+                    parsed,
+                    RECIPIENT_PREFIX,
+                    parsed.recipientAddress,
+                    value -> parsed.recipientAddress = value);
+            if (result == TokenParseResult.PARSED) {
+                continue;
+            }
+            if (result == TokenParseResult.INVALID) {
+                return null;
+            }
+
+            result = parseSingleValueToken(
+                    token,
+                    parsed,
+                    AMOUNT_PREFIX,
+                    parsed.amount,
+                    value -> parsed.amount = value);
+            if (result == TokenParseResult.PARSED) {
+                continue;
+            }
+            if (result == TokenParseResult.INVALID) {
+                return null;
+            }
+
+            result = parseSingleValueToken(
+                    token,
+                    parsed,
+                    SPEED_PREFIX,
+                    parsed.speed,
+                    value -> parsed.speed = value);
+            if (result == TokenParseResult.PARSED) {
+                continue;
+            }
+            if (result == TokenParseResult.INVALID) {
+                return null;
+            }
+
+            result = parseSingleValueToken(
+                    token,
+                    parsed,
+                    FEE_PREFIX,
+                    parsed.fee,
+                    value -> parsed.fee = value);
+            if (result == TokenParseResult.PARSED) {
+                continue;
+            }
+            if (result == TokenParseResult.INVALID) {
+                return null;
+            }
+            return null;
+        }
+
+        if (parsed.walletName == null || parsed.recipientAddress == null || parsed.amount == null) {
+            return null;
+        }
+
+        return parsed;
+    }
+
+    /**
+     * Reconstructs the note from the current token through the end of the command line.
+     */
+    private String extractNoteValue(String[] tokens, int noteTokenIndex) {
+        StringBuilder noteBuilder = new StringBuilder(tokens[noteTokenIndex].substring(NOTE_PREFIX.length()));
+        for (int i = noteTokenIndex + 1; i < tokens.length; i++) {
+            String token = tokens[i];
+            // if a known prefix appears after note/, reject the whole command
+            if (token.startsWith(WALLET_PREFIX)
+                    || token.startsWith(RECIPIENT_PREFIX)
+                    || token.startsWith(AMOUNT_PREFIX)
+                    || token.startsWith(SPEED_PREFIX)
+                    || token.startsWith(FEE_PREFIX)) {
+                return null;
+            }
+            noteBuilder.append(" ").append(token);
+        }
+        String noteValue = noteBuilder.toString().trim();
+        return noteValue.isEmpty() ? null : noteValue;
+    }
+
+    /**
+     * Parses prefix/value tokens that must appear at most once and must not contain whitespace.
+     */
+    private TokenParseResult parseSingleValueToken(String token, ParsedArgs parsed, String prefix,
+                                                   String existingValue, Consumer<String> setter) {
+        if (!token.startsWith(prefix)) {
+            return TokenParseResult.NOT_MATCHED;
+        }
+
+        String value = token.substring(prefix.length()).trim();
+        if (existingValue != null || value.isEmpty() || containsWhitespace(value)) {
+            return TokenParseResult.INVALID;
+        }
+
+        setter.accept(value);
+        return TokenParseResult.PARSED;
+    }
+
+    private BigDecimal parseDecimal(String amountStr) {
+        try {
+            return new BigDecimal(amountStr);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private BigDecimal resolveFee(String feeArgument, String speed) {
+        if (feeArgument != null) {
+            BigDecimal manualFee = parseDecimal(feeArgument);
+            if (manualFee == null || manualFee.compareTo(BigDecimal.ZERO) < 0) {
+                return null;
+            }
+            return manualFee;
+        }
+
+        // Default fees are fixed constants so all callers use the same implied fee schedule.
+        return switch (speed) {
+        case "slow" -> SLOW_FEE;
+        case "standard" -> STANDARD_FEE;
+        case "fast" -> FAST_FEE;
+        default -> null;
+        };
+    }
+
+    private boolean isSupportedSpeed(String speed) {
+        return "slow".equals(speed) || "standard".equals(speed) || "fast".equals(speed);
+    }
+
+    private boolean containsWhitespace(String value) {
+        return value.chars().anyMatch(Character::isWhitespace);
+    }
+
+    private boolean isValidAddress(String address) {
+        if (address == null || address.isBlank() || containsWhitespace(address)) {
+            return false;
+        }
+        return ETH_ADDRESS_PATTERN.matcher(address).matches()
+                || BTC_ADDRESS_PATTERN.matcher(address).matches();
+    }
+
+    /**
+     * Mutable parse target used while iterating through the prefixed arguments.
+     */
+    private static class ParsedArgs {
+        String walletName;
+        String recipientAddress;
+        String amount;
+        String speed;
+        String fee;
+        String note;
+    }
+
+    /**
+     * Result of matching one token against one supported prefix.
+     */
+    private enum TokenParseResult {
+        NOT_MATCHED,
+        PARSED,
+        INVALID
+    }
+}
